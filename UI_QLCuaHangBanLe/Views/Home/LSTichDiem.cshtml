@@ -1,0 +1,249 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lịch sử Tích điểm - BranchHub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Plus+Jakarta+Sans:wght@200..800&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/3.0.0/iconify-icon.min.js"></script>
+    <style type="text/tailwindcss">
+      @@theme inline {
+        --color-background: var(--background);
+        --color-foreground: var(--foreground);
+        --color-primary: var(--primary);
+        --color-primary-foreground: var(--primary-foreground);
+        --color-secondary: var(--secondary);
+        --color-secondary-foreground: var(--secondary-foreground);
+        --color-tertiary: var(--tertiary);
+        --color-muted: var(--muted);
+        --color-muted-foreground: var(--muted-foreground);
+        --color-accent: var(--accent);
+        --color-destructive: var(--destructive);
+        --color-card: var(--card);
+        --color-card-foreground: var(--card-foreground);
+        --color-border: var(--border);
+        --color-input: var(--input);
+        --color-ring: var(--ring);
+        --radius-sm: calc(var(--radius) - 4px);
+        --radius-md: calc(var(--radius) - 2px);
+        --radius-lg: var(--radius);
+        --font-family-sans: var(--font-sans);
+        --font-family-heading: var(--font-heading);
+      }
+      :root {
+        --primary: #4f46e5; /* Indigo 600 */
+        --primary-foreground: #ffffff;
+        --destructive: #ef4444;
+        --font-heading: 'Plus Jakarta Sans', sans-serif;
+        --font-sans: 'Inter', sans-serif;
+        --card: #ffffff;
+        --card-foreground: #1e293b;
+        --background: #f8fafc;
+        --foreground: #0f172a;
+        --border: #e2e8f0;
+        --secondary: #f1f5f9;
+        --secondary-foreground: #475569;
+        --tertiary: #10b981;
+        --muted: #f1f5f9;
+        --muted-foreground: #64748b;
+        --input: #e2e8f0;
+        --ring: #4f46e5;
+        --radius: 0.75rem;
+        --accent: #fdf2f8;
+      }
+    </style>
+</head>
+<body class="bg-background text-foreground font-sans">
+    <div class="min-h-screen w-full flex flex-col relative">
+        <!-- Header -->
+        <header class="border-b border-border bg-white px-6 py-4 flex items-center justify-between sticky top-0 z-10 shadow-sm">
+            <div class="flex items-center gap-4">
+                <div class="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center">
+                    <iconify-icon icon="lucide:history" class="text-primary text-2xl"></iconify-icon>
+                </div>
+                <div>
+                    <h1 class="text-lg font-heading font-bold text-slate-900">Lịch sử Tích điểm & Giao dịch</h1>
+                    <p class="text-xs text-muted-foreground font-medium">Chi tiết dòng điểm của khách hàng thân thiết</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-6">
+                <div class="hidden md:block text-right border-r border-border pr-6">
+                    <p class="text-[10px] text-muted-foreground uppercase font-extrabold tracking-widest">Tỷ lệ quy đổi</p>
+                    <p class="text-sm font-bold text-primary">1,000đ = 1 Điểm</p>
+                </div>
+                <button class="flex items-center gap-2 px-4 py-2 bg-white border border-border text-slate-700 rounded-lg font-bold text-xs hover:bg-slate-50 transition-all shadow-sm">
+                    <iconify-icon icon="lucide:file-down" class="text-base"></iconify-icon>
+                    XUẤT BÁO CÁO
+                </button>
+            </div>
+        </header>
+
+        <main class="flex-1 p-6 space-y-6 max-w-7xl mx-auto w-full">
+            <!-- Customer Card (Sử dụng Gradient để tạo vẻ cao cấp) -->
+            <div class="bg-gradient-to-br from-indigo-700 via-indigo-600 to-violet-600 text-white p-8 rounded-3xl shadow-2xl shadow-indigo-200 flex flex-col md:flex-row justify-between items-center gap-8 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -mr-20 -mt-20 blur-3xl"></div>
+
+                <div class="flex items-center gap-6 relative z-10">
+                    <div class="w-20 h-20 rounded-2xl bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center text-3xl font-black shadow-inner">
+                        NL
+                    </div>
+                    <div>
+                        <h2 class="text-3xl font-heading font-extrabold tracking-tight">Nguyễn Văn Lộc</h2>
+                        <div class="flex flex-wrap items-center gap-4 mt-2">
+                            <span class="text-sm flex items-center gap-1.5 font-medium opacity-90">
+                                <iconify-icon icon="lucide:smartphone" class="text-base"></iconify-icon> 090.123.4567
+                            </span>
+                            <span class="bg-amber-400 text-amber-950 text-[10px] font-black px-3 py-1 rounded-full flex items-center gap-1 uppercase tracking-wider shadow-lg">
+                                <iconify-icon icon="lucide:crown"></iconify-icon> Hạng Platinum
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex gap-12 relative z-10">
+                    <div class="text-center md:text-right">
+                        <p class="text-[10px] uppercase font-bold opacity-70 tracking-[0.2em] mb-1">Điểm hiện có</p>
+                        <p class="text-5xl font-black tabular-nums tracking-tighter">12,450</p>
+                    </div>
+                    <div class="text-center md:text-right">
+                        <p class="text-[10px] uppercase font-bold opacity-70 tracking-[0.2em] mb-1">Tổng chi tiêu</p>
+                        <p class="text-5xl font-black tabular-nums tracking-tighter">12.4<span class="text-2xl ml-0.5 opacity-80">M</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Filters -->
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="relative w-full sm:w-80">
+                    <iconify-icon icon="lucide:search" class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></iconify-icon>
+                    <input type="text" placeholder="Tìm kiếm mã hóa đơn..." class="w-full pl-11 pr-4 py-2.5 bg-white border border-border rounded-xl text-sm font-medium outline-none focus:ring-4 focus:ring-primary/10 focus:border-primary transition-all shadow-sm" />
+                </div>
+                <div class="flex items-center gap-1.5 bg-slate-200/50 p-1 rounded-xl">
+                    <button class="px-5 py-2 bg-white text-primary shadow-sm rounded-lg text-xs font-bold uppercase tracking-wider">Tất cả</button>
+                    <button class="px-5 py-2 text-slate-600 hover:text-primary rounded-lg text-xs font-bold uppercase tracking-wider transition-colors">Tháng này</button>
+                    <button class="px-5 py-2 text-slate-600 hover:text-primary rounded-lg text-xs font-bold uppercase tracking-wider transition-colors">Tháng trước</button>
+                </div>
+            </div>
+
+            <!-- Ledger Table -->
+            <div class="bg-white rounded-2xl border border-border shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-border">
+                                <th class="px-6 py-4 text-[10px] font-black text-slate-500 uppercase tracking-[0.15em]">Ngày giao dịch</th>
+                                <th class="px-6 py-4 text-[10px] font-black text-slate-500 uppercase tracking-[0.15em]">Mã hóa đơn</th>
+                                <th class="px-6 py-4 text-[10px] font-black text-slate-500 uppercase tracking-[0.15em] text-right">Giá trị hóa đơn</th>
+                                <th class="px-6 py-4 text-[10px] font-black text-slate-500 uppercase tracking-[0.15em] text-right">Điểm cộng</th>
+                                <th class="px-6 py-4 text-[10px] font-black text-slate-500 uppercase tracking-[0.15em] text-right">Số dư điểm</th>
+                                <th class="px-6 py-4 text-[10px] font-black text-slate-500 uppercase tracking-[0.15em]">Kênh thông báo</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            <!-- Row 1 -->
+                            <tr class="hover:bg-indigo-50/30 transition-colors">
+                                <td class="px-6 py-4">
+                                    <p class="text-sm font-bold text-slate-700">24/05/2024</p>
+                                    <p class="text-[10px] text-slate-400 font-medium">14:30:15</p>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <span class="font-mono text-xs bg-slate-100 text-slate-600 px-2 py-1 rounded font-bold">#INV-982341</span>
+                                </td>
+                                <td class="px-6 py-4 text-sm font-bold text-slate-900 text-right">1,250,000đ</td>
+                                <td class="px-6 py-4 text-right">
+                                    <span class="text-tertiary font-black text-sm">+1,250</span>
+                                </td>
+                                <td class="px-6 py-4 text-sm font-black text-slate-900 text-right">12,450</td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-2 px-3 py-1 bg-emerald-50 text-tertiary rounded-full w-fit">
+                                        <iconify-icon icon="lucide:message-circle" class="text-sm"></iconify-icon>
+                                        <span class="text-[10px] font-black uppercase">Zalo OA</span>
+                                    </div>
+                                </td>
+                            </tr>
+                            <!-- Row 2 -->
+                            <tr class="hover:bg-indigo-50/30 transition-colors">
+                                <td class="px-6 py-4">
+                                    <p class="text-sm font-bold text-slate-700">20/05/2024</p>
+                                    <p class="text-[10px] text-slate-400 font-medium">09:15:42</p>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <span class="font-mono text-xs bg-slate-100 text-slate-600 px-2 py-1 rounded font-bold">#INV-982115</span>
+                                </td>
+                                <td class="px-6 py-4 text-sm font-bold text-slate-900 text-right">450,000đ</td>
+                                <td class="px-6 py-4 text-right">
+                                    <span class="text-tertiary font-black text-sm">+450</span>
+                                </td>
+                                <td class="px-6 py-4 text-sm font-black text-slate-900 text-right">11,200</td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-2 px-3 py-1 bg-blue-50 text-blue-600 rounded-full w-fit">
+                                        <iconify-icon icon="lucide:mail" class="text-sm"></iconify-icon>
+                                        <span class="text-[10px] font-black uppercase">SMS Brand</span>
+                                    </div>
+                                </td>
+                            </tr>
+                            <!-- Row 3 -->
+                            <tr class="hover:bg-indigo-50/30 transition-colors">
+                                <td class="px-6 py-4">
+                                    <p class="text-sm font-bold text-slate-700">15/05/2024</p>
+                                    <p class="text-[10px] text-slate-400 font-medium">18:45:02</p>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <span class="font-mono text-xs bg-slate-100 text-slate-600 px-2 py-1 rounded font-bold">#INV-981992</span>
+                                </td>
+                                <td class="px-6 py-4 text-sm font-bold text-slate-900 text-right">2,100,000đ</td>
+                                <td class="px-6 py-4 text-right">
+                                    <span class="text-tertiary font-black text-sm">+2,100</span>
+                                </td>
+                                <td class="px-6 py-4 text-sm font-black text-slate-900 text-right">10,750</td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-2 px-3 py-1 bg-amber-50 text-amber-600 rounded-full w-fit">
+                                        <iconify-icon icon="lucide:loader" class="text-sm animate-spin"></iconify-icon>
+                                        <span class="text-[10px] font-black uppercase tracking-wider">Đang gửi...</span>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="px-6 py-5 bg-slate-50/50 border-t border-border flex justify-center">
+                    <button class="text-xs font-black text-primary hover:text-indigo-700 uppercase tracking-widest flex items-center gap-2">
+                        Xem thêm giao dịch
+                        <iconify-icon icon="lucide:chevron-down"></iconify-icon>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Status Footer -->
+            <div class="bg-indigo-50 border border-indigo-100 p-5 rounded-2xl flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                    <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-primary shadow-sm">
+                        <iconify-icon icon="lucide:info" class="text-xl"></iconify-icon>
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold text-indigo-900">Thông tin hệ thống</p>
+                        <p class="text-xs text-indigo-700/80 font-medium">Điểm thưởng được tính trên giá trị thanh toán cuối cùng (sau khi trừ khuyến mãi).</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-6">
+                    <div class="flex items-center gap-2 text-[10px] font-bold text-indigo-700 uppercase tracking-wider">
+                        <span class="w-2 h-2 rounded-full bg-tertiary shadow-[0_0_8px_rgba(16,185,129,0.5)]"></span>
+                        Zalo OA Active
+                    </div>
+                    <div class="flex items-center gap-2 text-[10px] font-bold text-indigo-700 uppercase tracking-wider">
+                        <span class="w-2 h-2 rounded-full bg-blue-500 shadow-[0_0_8px_rgba(59,130,246,0.5)]"></span>
+                        SMS Gateway Live
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="py-6 text-center text-slate-400 text-[10px] font-bold uppercase tracking-[0.2em]">
+            © 2024 Loyalty System • BranchHub OS
+        </footer>
+    </div>
+</body>
+</html>

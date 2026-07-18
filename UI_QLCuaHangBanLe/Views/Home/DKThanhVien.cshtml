@@ -1,0 +1,60 @@
+﻿<div class="w-full max-w-2xl bg-white border border-[var(--border)] rounded-xl shadow-sm p-8 space-y-6">
+
+    <h2 class="text-lg font-bold border-b pb-4">Thông tin khách hàng</h2>
+
+    <!-- Form -->
+    <form method="post" action="/Home/DKThanhVien" class="space-y-5">
+
+        <!-- Name -->
+        <div>
+            <label class="block text-sm font-semibold mb-1">Họ và tên</label>
+            <input type="text" name="HoTen" required placeholder="Nhập họ tên khách hàng"
+                   class="w-full px-4 py-2.5 border rounded-lg focus:ring-2 focus:ring-[var(--primary)] outline-none" />
+        </div>
+
+        <!-- Phone -->
+        <div>
+            <label class="block text-sm font-semibold mb-1">
+                Số điện thoại <span class="text-red-500">*</span>
+            </label>
+            <input type="tel" name="SDT" required placeholder="Nhập số điện thoại"
+                   class="w-full px-4 py-2.5 border rounded-lg focus:ring-2 focus:ring-[var(--primary)] outline-none" />
+
+            <!-- Error -->
+            <p class="text-sm text-red-500 mt-1 hidden">
+                Số điện thoại đã tồn tại
+            </p>
+        </div>
+
+        <!-- DOB -->
+        <div>
+            <label class="block text-sm font-semibold mb-1">Ngày sinh</label>
+            <input type="date" name="NgaySinh"
+                   class="w-full px-4 py-2.5 border rounded-lg focus:ring-2 focus:ring-[var(--primary)] outline-none" />
+        </div>
+
+        <!-- Membership -->
+        <div>
+            <label class="block text-sm font-semibold mb-1">Hạng thẻ</label>
+            <select name="HangThe" class="w-full px-4 py-2.5 border rounded-lg focus:ring-2 focus:ring-[var(--primary)] outline-none">
+                <option value="Silver">Silver</option>
+                <option value="Gold">Gold</option>
+                <option value="Platinum">Platinum</option>
+            </select>
+        </div>
+
+        <!-- Actions -->
+        <div class="flex justify-end gap-3 pt-4">
+            <a href="/Home/DSThanhVien" class="px-4 py-2 border rounded-lg hover:bg-[var(--muted)] inline-block text-center flex items-center">
+                Hủy
+            </a>
+
+            <button type="submit"
+                    class="px-6 py-2 bg-[var(--primary)] text-white rounded-lg font-bold hover:opacity-90 flex items-center gap-2">
+                <iconify-icon icon="lucide:check"></iconify-icon>
+                Lưu và Xác nhận
+            </button>
+        </div>
+
+    </form>
+</div>

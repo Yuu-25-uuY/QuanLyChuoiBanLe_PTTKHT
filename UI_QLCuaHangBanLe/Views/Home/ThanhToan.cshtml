@@ -1,0 +1,171 @@
+<!-- Left Side: Order Summary -->
+<section class="w-1/3 space-y-6">
+    <div class="bg-white border border-blue-100 rounded-2xl p-6 shadow">
+        <h2 class="text-lg font-heading font-bold mb-4 flex items-center gap-2 text-blue-700">
+            <iconify-icon icon="lucide:receipt" class="text-blue-500"></iconify-icon>
+            Tóm tắt đơn hàng
+        </h2>
+        <div class="space-y-3 mb-6 max-h-64 overflow-y-auto pr-2">
+            <div class="flex justify-between text-sm">
+                <span class="text-slate-500">Sữa Tươi Vinamilk x2</span>
+                <span class="font-semibold text-green-600">64.000đ</span>
+            </div>
+            <div class="flex justify-between text-sm">
+                <span class="text-slate-500">Bánh Quy Oreo x1</span>
+                <span class="font-semibold text-green-600">18.500đ</span>
+            </div>
+        </div>
+        <div class="pt-4 border-t border-dashed border-blue-200 space-y-2">
+            <div class="flex justify-between text-sm text-slate-500">
+                <span>Tạm tính</span>
+                <span>82.500đ</span>
+            </div>
+            <div class="flex justify-between text-sm text-slate-500">
+                <span>Thuế & Phí</span>
+                <span>2.145đ</span>
+            </div>
+            <div class="flex justify-between text-2xl font-bold text-blue-700 mt-2">
+                <span>Tổng cộng</span>
+                <span>84.645đ</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-orange-50 border border-orange-200 rounded-2xl p-4 flex gap-4 items-center">
+        <div class="w-12 h-12 bg-orange-400 rounded-xl flex items-center justify-center text-white">
+            <iconify-icon icon="lucide:info" class="text-2xl"></iconify-icon>
+        </div>
+        <div class="text-xs text-orange-700 leading-relaxed">
+            Vui lòng kiểm tra kỹ số tiền và phương thức thanh toán trước khi xác nhận giao dịch.
+        </div>
+    </div>
+</section>
+
+<!-- Right Side: Payment Methods -->
+<section class="flex-1 space-y-6">
+    <!-- Tabs -->
+    <div class="flex bg-slate-100 p-1.5 rounded-2xl">
+        <button class="flex-1 py-3 px-4 bg-blue-600 text-white shadow rounded-xl font-bold flex items-center justify-center gap-2">
+            <iconify-icon icon="lucide:banknote" class="text-xl"></iconify-icon>
+            Tiền mặt
+        </button>
+        <button class="flex-1 py-3 px-4 text-blue-600 font-bold flex items-center justify-center gap-2 hover:bg-blue-50 hover:text-blue-800 transition-colors rounded-xl">
+            <iconify-icon icon="lucide:qr-code" class="text-xl"></iconify-icon>
+            Chuyển khoản / QR
+        </button>
+    </div>
+
+    <!-- Cash Payment View -->
+    <form action="/Home/ThanhToan" method="post" class="bg-white border border-blue-100 rounded-2xl p-8 shadow space-y-8 animate-in fade-in slide-in-from-bottom-2">
+        <input type="hidden" name="TongTien" value="84645" />
+        <input type="hidden" name="GiamGia" value="4125" />
+        <input type="hidden" name="Thue" value="6270" />
+        <input type="hidden" name="PhuongThucThanhToan" value="Tiền mặt" />
+
+        <div class="grid grid-cols-2 gap-8">
+            <div class="space-y-3">
+                <label class="text-sm font-bold text-slate-500 uppercase tracking-wide">Số tiền khách đưa</label>
+                <div class="relative">
+                    <input type="text" value="100.000" class="w-full h-16 text-3xl font-bold px-4 bg-blue-50 border border-blue-200 rounded-xl focus:ring-4 focus:ring-blue-100 outline-none text-right pr-12" />
+                    <span class="absolute right-4 top-1/2 -translate-y-1/2 font-bold text-slate-400">đ</span>
+                </div>
+            </div>
+            <div class="space-y-3">
+                <label class="text-sm font-bold text-slate-500 uppercase tracking-wide">Số tiền trả lại</label>
+                <div class="relative">
+                    <input type="text" value="15.355" readonly class="w-full h-16 text-3xl font-bold px-4 bg-green-50 border border-green-200 rounded-xl text-green-700 text-right pr-12 outline-none" />
+                    <span class="absolute right-4 top-1/2 -translate-y-1/2 font-bold text-green-400">đ</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Cash Buttons -->
+        <div class="grid grid-cols-4 gap-3">
+            <button type="button" class="py-3 bg-slate-100 hover:bg-blue-100 hover:text-blue-700 rounded-xl font-bold transition-all">20.000</button>
+            <button type="button" class="py-3 bg-slate-100 hover:bg-blue-100 hover:text-blue-700 rounded-xl font-bold transition-all">50.000</button>
+            <button type="button" class="py-3 bg-blue-600 text-white rounded-xl font-bold shadow-lg shadow-blue-200">100.000</button>
+            <button type="button" class="py-3 bg-slate-100 hover:bg-blue-100 hover:text-blue-700 rounded-xl font-bold transition-all">200.000</button>
+            <button type="button" class="py-3 bg-slate-100 hover:bg-blue-100 hover:text-blue-700 rounded-xl font-bold transition-all">500.000</button>
+            <button type="button" class="py-3 bg-slate-100 hover:bg-blue-100 hover:text-blue-700 rounded-xl font-bold transition-all">Chẵn tiền</button>
+            <button type="button" class="col-span-2 py-3 bg-red-50 text-red-500 rounded-xl font-bold hover:bg-red-500 hover:text-white transition-all">Xóa trắng</button>
+        </div>
+
+        <button type="submit" class="w-full py-5 bg-green-500 text-white rounded-2xl font-bold text-xl flex items-center justify-center gap-3 shadow-xl shadow-green-200 hover:bg-green-600 transition-all">
+            <iconify-icon icon="lucide:check-circle" class="text-2xl"></iconify-icon>
+            XÁC NHẬN THANH TOÁN
+        </button>
+    </form>
+
+    <!-- Transfer/QR View (Hidden for now, but structured) -->
+    <div class="hidden bg-white border border-blue-100 rounded-2xl p-8 shadow text-center space-y-6">
+        <h3 class="text-xl font-bold text-blue-700">Quét mã QR để thanh toán</h3>
+        <div class="w-64 h-64 bg-white border-4 border-blue-100 p-4 mx-auto rounded-2xl flex items-center justify-center">
+            <iconify-icon icon="lucide:qr-code" class="text-[180px] text-blue-500"></iconify-icon>
+        </div>
+        <div class="space-y-2">
+            <p class="text-sm text-slate-500">Ngân hàng: <span class="text-slate-800 font-bold">Vietcombank</span></p>
+            <p class="text-sm text-slate-500">Số tài khoản: <span class="text-slate-800 font-bold">1234 5678 90</span></p>
+            <p class="text-sm text-slate-500">Chủ TK: <span class="text-slate-800 font-bold">CONG TY ABC</span></p>
+        </div>
+        <div class="flex gap-4">
+            <a href="/Home/BanHang" class="flex-1 py-4 border border-blue-200 rounded-xl font-bold hover:bg-blue-50 transition-colors text-center inline-block">Đổi phương thức</a>
+            <a href="/Home/BanHang" class="flex-1 py-4 bg-blue-600 text-white rounded-xl font-bold shadow-lg shadow-blue-200 text-center inline-block hover:bg-blue-700">Xác nhận đã nhận tiền</a>
+        </div>
+    </div>
+</section>
+@section scripts {
+    <script>document.addEventListener('DOMContentLoaded', function () {
+    // Lấy các phần tử cần thiết
+    var inputKhachDua = document.querySelector('input[type="text"][value="100.000"]');
+    var inputTraLai = document.querySelector('input[readonly][type="text"]');
+    var tongTien = 84645; // Giá trị tổng cộng, có thể lấy từ hidden input nếu cần
+
+    // Nếu có hidden input tổng tiền, lấy giá trị từ đó
+    var tongTienInput = document.querySelector('input[name="TongTien"]');
+    if (tongTienInput) {
+        tongTien = parseInt(tongTienInput.value, 10) || 0;
+    }
+
+    // Hàm định dạng số tiền
+    function formatCurrency(num) {
+        return num.toLocaleString('vi-VN');
+    }
+
+    // Hàm tính tiền thừa
+    function calcChange() {
+        var value = inputKhachDua.value.replace(/[^\d]/g, '');
+        var khachDua = parseInt(value, 10) || 0;
+        var traLai = khachDua - tongTien;
+        inputTraLai.value = traLai > 0 ? formatCurrency(traLai) : '0';
+    }
+
+    // Sự kiện khi nhập số tiền khách đưa
+    inputKhachDua.addEventListener('input', function () {
+        // Định dạng lại số tiền khi nhập
+        var value = this.value.replace(/[^\d]/g, '');
+        this.value = value ? formatCurrency(parseInt(value, 10)) : '';
+        calcChange();
+    });
+
+    // Tính lại khi trang load
+    calcChange();
+
+    // Xử lý các nút tiền nhanh (nếu có)
+    document.querySelectorAll('.grid-cols-4 button[type="button"]').forEach(function(btn) {
+        btn.addEventListener('click', function () {
+            var text = btn.textContent.replace(/[^\d]/g, '');
+            if (text) {
+                inputKhachDua.value = formatCurrency(parseInt(text, 10));
+                calcChange();
+            } else if (btn.textContent.includes('Chẵn tiền')) {
+                inputKhachDua.value = formatCurrency(tongTien);
+                calcChange();
+            } else if (btn.textContent.includes('Xóa trắng')) {
+                inputKhachDua.value = '';
+                calcChange();
+            }
+        });
+    });
+});</script>
+}
+

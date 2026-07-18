@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thêm Sản Phẩm Mới</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Poppins:wght@100..900&family=Fira+Code:wght@300..700&family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://code.iconify.design/iconify-icon/3.0.0/iconify-icon.min.js"></script>
+    <style type="text/tailwindcss">
+      @@theme inline {
+        --color-background: var(--background);
+        --color-foreground: var(--foreground);
+        --color-primary: var(--primary);
+        --color-primary-foreground: var(--primary-foreground);
+        --color-secondary: var(--secondary);
+        --color-secondary-foreground: var(--secondary-foreground);
+        --color-tertiary: var(--tertiary);
+        --color-muted: var(--muted);
+        --color-muted-foreground: var(--muted-foreground);
+        --color-accent: var(--accent);
+        --color-destructive: var(--destructive);
+        --color-card: var(--card);
+        --color-card-foreground: var(--card-foreground);
+        --color-border: var(--border);
+        --color-input: var(--input);
+        --color-ring: var(--ring);
+        --radius-sm: calc(var(--radius) - 4px);
+        --radius-md: calc(var(--radius) - 2px);
+        --radius-lg: var(--radius);
+        --font-family-sans: var(--font-sans);
+        --font-family-heading: var(--font-heading);
+      }
+      :root {
+        --card: #ffffff;
+        --foreground: #0f172a;
+        --border: #e2e8f0;
+        --primary: #1e293b;
+        --secondary: #64748b;
+        --input: #e2e8f0;
+        --ring: #2563eb;
+        --background: #f8fafc;
+        --radius: 0.5rem;
+        --tertiary: #10b981;
+      }
+    </style>
+</head>
+<body>
+    <div class="min-h-screen w-full bg-background flex flex-col relative font-sans text-foreground">
+        <!-- Header -->
+        <header class="border-b border-border bg-card px-6 py-4 flex items-center justify-between sticky top-0 z-10">
+            <div class="flex items-center gap-4">
+                <button class="p-2 hover:bg-muted rounded-lg transition-colors">
+                    <iconify-icon icon="lucide:arrow-left" class="text-xl"></iconify-icon>
+                </button>
+                <div>
+                    <h1 class="text-xl font-heading font-bold">Thêm Sản Phẩm Mới</h1>
+                    <p class="text-xs text-muted-foreground">Nhập dữ liệu chuẩn hóa cho danh mục số</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-3">
+                <button class="px-4 py-2 border border-border bg-card rounded-lg hover:bg-muted transition-colors text-sm font-medium">Hủy bản nháp</button>
+                <button class="px-4 py-2 bg-primary text-primary-foreground rounded-lg hover:opacity-90 transition-opacity text-sm font-medium flex items-center gap-2">
+                    <iconify-icon icon="lucide:check-circle"></iconify-icon>
+                    Lưu & Xác nhận
+                </button>
+            </div>
+        </header>
+
+        <main class="flex-1 p-6 max-w-3xl mx-auto w-full">
+            <form method="post" action="/Home/AddProduct" class="bg-card rounded-xl border border-border shadow-sm p-6 md:p-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                    <!-- SKU Section -->
+                    <div class="md:col-span-2 space-y-2">
+                        <label class="text-sm font-semibold flex items-center gap-1">
+                            Mã SKU / Mã sản phẩm
+                            <span class="text-destructive">*</span>
+                        </label>
+                        <div class="flex gap-2">
+                            <input type="text" placeholder="VD: SP-12345" class="flex-1 px-4 py-2.5 bg-background border border-input rounded-lg focus:ring-2 focus:ring-ring outline-none transition-all font-mono">
+                            <button class="px-4 py-2 bg-muted text-muted-foreground border border-input rounded-lg hover:bg-accent transition-colors text-sm font-medium">Tạo tự động</button>
+                        </div>
+                        <p class="text-[11px] text-muted-foreground italic">Hệ thống sẽ kiểm tra tính duy nhất khi nhập dữ liệu.</p>
+                    </div>
+
+                    <!-- Basic Info -->
+                    <div class="md:col-span-2 space-y-2">
+                        <label class="text-sm font-semibold">
+                            Tên sản phẩm
+                            <span class="text-destructive">*</span>
+                        </label>
+                        <input type="text" name="TenSP" required placeholder="Nhập tên đầy đủ của sản phẩm" class="w-full px-4 py-2.5 bg-background border border-input rounded-lg focus:ring-2 focus:ring-ring outline-none transition-all">
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="text-sm font-semibold">Đơn vị tính</label>
+                        <select name="DVTinh" class="w-full px-4 py-2.5 bg-background border border-input rounded-lg focus:ring-2 focus:ring-ring outline-none transition-all appearance-none">
+                            <option value="">Chọn đơn vị...</option>
+                            <option value="Chai/Lọ">Chai/Lọ</option>
+                            <option value="Hộp/Thùng">Hộp/Thùng</option>
+                            <option value="Túi (500g)">Túi (500g)</option>
+                            <option value="Kilogram">Kilogram</option>
+                            <option value="Cái/Chiếc">Cái/Chiếc</option>
+                        </select>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="text-sm font-semibold">Danh mục</label>
+                        <select name="PhanLoai" class="w-full px-4 py-2.5 bg-background border border-input rounded-lg focus:ring-2 focus:ring-ring outline-none transition-all appearance-none">
+                            <option value="">Chọn danh mục...</option>
+                            <option value="Đồ uống">Đồ uống</option>
+                            <option value="Sức khỏe & Làm đẹp">Sức khỏe & Làm đẹp</option>
+                            <option value="Nhu yếu phẩm">Nhu yếu phẩm</option>
+                            <option value="Thực phẩm tươi sống">Thực phẩm tươi sống</option>
+                        </select>
+                    </div>
+
+                    <!-- Pricing Section -->
+                    <div class="md:col-span-2 pt-4">
+                        <h2 class="text-sm font-bold text-muted-foreground uppercase tracking-wider mb-4 border-b border-border pb-2">Thông tin giá cả</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="space-y-2">
+                                <label class="text-sm font-semibold">Giá vốn (Đầu vào)</label>
+                                <div class="relative">
+                                    <span class="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">₫</span>
+                                    <input type="number" name="GiaNhap" step="1000" placeholder="0" class="w-full pl-8 pr-4 py-2.5 bg-background border border-input rounded-lg focus:ring-2 focus:ring-ring outline-none transition-all">
+                                </div>
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-sm font-semibold">Giá bán niêm yết</label>
+                                <div class="relative">
+                                    <span class="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">₫</span>
+                                    <input type="number" name="GiaBan" step="1000" placeholder="0" class="w-full pl-8 pr-4 py-2.5 bg-background border border-input rounded-lg focus:ring-2 focus:ring-ring outline-none transition-all border-tertiary/50">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-4 p-3 bg-muted/30 rounded-lg flex items-center justify-between">
+                            <span class="text-sm text-muted-foreground">Tỷ suất lợi nhuận dự kiến:</span>
+                            <span class="text-sm font-bold text-tertiary">--%</span>
+                        </div>
+                    </div>
+
+                    <!-- Initial Status -->
+                    <div class="md:col-span-2 space-y-4 pt-4">
+                        <div class="flex items-center justify-between p-4 border border-border rounded-xl bg-muted/10">
+                            <div>
+                                <p class="text-sm font-semibold">Trạng thái kinh doanh</p>
+                                <p class="text-xs text-muted-foreground">Cho phép bán sản phẩm ngay sau khi lưu hệ thống.</p>
+                            </div>
+                            <div class="w-12 h-6 bg-tertiary rounded-full relative cursor-pointer">
+                                <div class="absolute right-1 top-1 w-4 h-4 bg-white rounded-full"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer Actions -->
+                <div class="mt-8 pt-6 border-t border-border flex flex-col gap-4">
+                    <div class="flex items-start gap-3 p-4 bg-blue-50/50 border border-blue-100 rounded-lg">
+                        <iconify-icon icon="lucide:info" class="text-blue-500 mt-0.5"></iconify-icon>
+                        <p class="text-xs text-blue-700 leading-relaxed">
+                            Bằng cách nhấn <strong>Lưu & Xác nhận</strong>, bạn cam kết các thông tin sản phẩm này là chính xác. Hành động này sẽ được ghi lại trong nhật ký hệ thống để phục vụ mục đích kiểm toán.
+                        </p>
+                    </div>
+                    <div class="flex justify-end">
+                        <button type="submit" class="w-full md:w-auto px-8 py-3 bg-primary text-primary-foreground rounded-lg font-bold shadow-lg hover:shadow-xl transition-all">
+                            Lưu & Xác nhận Sản phẩm mới
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </main>
+    </div>
+</body>
+</html>

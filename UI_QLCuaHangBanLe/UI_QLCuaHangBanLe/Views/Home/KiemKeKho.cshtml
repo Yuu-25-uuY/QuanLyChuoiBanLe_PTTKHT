@@ -1,0 +1,261 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kiểm Kê Kho Tạp Hóa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Poppins:wght@100..900&family=Fira+Code:wght@300..700&family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/3.0.0/iconify-icon.min.js"></script>
+    <style type="text/tailwindcss">
+      @@theme inline {
+        --color-background: var(--background);
+        --color-foreground: var(--foreground);
+        --color-primary: var(--primary);
+        --color-primary-foreground: var(--primary-foreground);
+        --color-secondary: var(--secondary);
+        --color-secondary-foreground: var(--secondary-foreground);
+        --color-tertiary: var(--tertiary);
+        --color-muted: var(--muted);
+        --color-muted-foreground: var(--muted-foreground);
+        --color-accent: var(--accent);
+        --color-destructive: var(--destructive);
+        --color-card: var(--card);
+        --color-card-foreground: var(--card-foreground);
+        --color-border: var(--border);
+        --color-input: var(--input);
+        --color-ring: var(--ring);
+        --radius-sm: calc(var(--radius) - 4px);
+        --radius-md: calc(var(--radius) - 2px);
+        --radius-lg: var(--radius);
+        --font-family-sans: var(--font-sans);
+        --font-family-heading: var(--font-heading);
+      }
+      :root { --ring: #3b82f6;
+        --background: #f8fafc;
+        --primary: #1e40af;
+        --radius: 0.5rem;
+        --foreground: #0f172a;
+        --tertiary: #10b981;
+        --card: #ffffff;
+        --border: #e2e8f0;
+        --secondary: #64748b; }
+    </style>
+</head>
+<body>
+    <div class="min-h-screen w-full bg-background flex flex-col relative font-sans">
+        <!-- Top Navigation / Header -->
+        <header class="bg-card border-b border-border px-6 py-4 flex items-center justify-between sticky top-0 z-10">
+            <div class="flex items-center gap-4">
+                <div class="bg-primary/10 p-2 rounded-lg">
+                    <iconify-icon icon="lucide:clipboard-check" class="text-primary text-2xl"></iconify-icon>
+                </div>
+                <div>
+                    <h1 class="text-xl font-heading font-bold text-slate-900">Kiểm Kê & Điều Chỉnh</h1>
+                    <p class="text-xs text-muted-foreground">Phiên kiểm kê: #AUDIT-2023-10-15 | Kho Tạp Hóa - Sữa</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-3">
+                <div class="flex items-center gap-2 px-3 py-1.5 bg-amber-100 text-amber-800 rounded-full text-xs font-bold uppercase">
+                    <iconify-icon icon="lucide:clock" class="text-sm"></iconify-icon>
+                    Chờ phê duyệt (3)
+                </div>
+                <button class="flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-lg hover:opacity-90 transition-opacity text-sm font-medium">
+                    <iconify-icon icon="lucide:send"></iconify-icon>
+                    Gửi Quản Lý Phê Duyệt
+                </button>
+            </div>
+        </header>
+
+        <main class="p-6 flex-1 overflow-hidden flex flex-col gap-6">
+            <!-- Filters & Search -->
+            <div class="bg-card p-4 rounded-xl border border-border shadow-sm flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                    <div class="relative">
+                        <iconify-icon icon="lucide:search" class="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"></iconify-icon>
+                        <input type="text" placeholder="Tìm kiếm mặt hàng..." class="pl-10 pr-4 py-2 bg-muted border-none rounded-lg text-sm w-72 focus:ring-2 focus:ring-primary/20 outline-none">
+                    </div>
+                    <select class="bg-muted border-none rounded-lg text-sm px-4 py-2 outline-none focus:ring-2 focus:ring-primary/20">
+                        <option>Tất cả danh mục</option>
+                        <option>Sữa bột & Sữa đặc</option>
+                        <option>Gia vị & Đồ khô</option>
+                        <option>Hóa mỹ phẩm</option>
+                        <option>Bánh kẹo</option>
+                    </select>
+                    <div class="flex items-center gap-2 px-3 py-2 bg-muted rounded-lg text-sm cursor-pointer hover:bg-accent transition-colors">
+                        <iconify-icon icon="lucide:funnel" class="text-muted-foreground"></iconify-icon>
+                        <span>Chỉ xem chênh lệch</span>
+                    </div>
+                </div>
+                <div class="text-sm text-muted-foreground flex items-center gap-4">
+                    <span class="flex items-center gap-1"><iconify-icon icon="lucide:user" class="text-primary"></iconify-icon> NV Kiểm: <strong>NV_Hung_01</strong></span>
+                    <span class="flex items-center gap-1"><iconify-icon icon="lucide:calendar"></iconify-icon> 15/10/2023</span>
+                </div>
+            </div>
+
+            <!-- Audit Table -->
+            <div class="bg-card border border-border rounded-xl overflow-hidden shadow-sm flex-1 flex flex-col">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-muted/50 border-b border-border">
+                                <th class="px-6 py-4 text-xs font-bold text-muted-foreground uppercase tracking-wider">Mặt hàng</th>
+                                <th class="px-6 py-4 text-xs font-bold text-muted-foreground uppercase tracking-wider text-center">Tồn máy</th>
+                                <th class="px-6 py-4 text-xs font-bold text-muted-foreground uppercase tracking-wider text-center">Thực tế</th>
+                                <th class="px-6 py-4 text-xs font-bold text-muted-foreground uppercase tracking-wider text-center">Lệch</th>
+                                <th class="px-6 py-4 text-xs font-bold text-muted-foreground uppercase tracking-wider">Lý do điều chỉnh</th>
+                                <th class="px-6 py-4 text-xs font-bold text-muted-foreground uppercase tracking-wider text-center">Trạng thái</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-border">
+                            <!-- Row 1: Balanced -->
+                            <tr class="hover:bg-muted/30 transition-colors">
+                                <td class="px-6 py-4">
+                                    <div class="flex flex-col">
+                                        <span class="text-sm font-bold">Sữa bột Abbott Grow 4 (Hộp 900g)</span>
+                                        <span class="text-[10px] text-muted-foreground font-mono">SKU: AB-GR4-900</span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 text-center text-sm font-semibold">153</td>
+                                <td class="px-6 py-4 text-center">
+                                    <input type="number" value="153" class="w-20 px-2 py-1 bg-muted border border-transparent rounded text-center text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none">
+                                </td>
+                                <td class="px-6 py-4 text-center text-sm font-bold text-slate-400">0</td>
+                                <td class="px-6 py-4 text-sm text-muted-foreground italic">-</td>
+                                <td class="px-6 py-4 text-center">
+                                    <iconify-icon icon="lucide:check-circle" class="text-tertiary text-xl"></iconify-icon>
+                                </td>
+                            </tr>
+
+                            <!-- Row 2: Negative Discrepancy -->
+                            <tr class="bg-destructive/5 hover:bg-destructive/10 transition-colors">
+                                <td class="px-6 py-4">
+                                    <div class="flex flex-col">
+                                        <span class="text-sm font-bold">Sữa đặc có đường Ông Thọ Đỏ (Lon 380g)</span>
+                                        <span class="text-[10px] text-muted-foreground font-mono">SKU: OT-RED-380</span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 text-center text-sm font-semibold">42</td>
+                                <td class="px-6 py-4 text-center">
+                                    <input type="number" value="40" class="w-20 px-2 py-1 bg-white border border-destructive/30 rounded text-center text-sm font-bold text-destructive focus:ring-2 focus:ring-destructive/20 outline-none">
+                                </td>
+                                <td class="px-6 py-4 text-center text-sm font-bold text-destructive">-2</td>
+                                <td class="px-6 py-4">
+                                    <select class="w-full bg-white border border-border rounded text-xs px-2 py-1 outline-none">
+                                        <option selected>Hàng móp méo / Rò rỉ</option>
+                                        <option>Hết hạn sử dụng</option>
+                                        <option>Thất thoát chưa rõ</option>
+                                        <option>Sai sót nhập kho</option>
+                                    </select>
+                                </td>
+                                <td class="px-6 py-4 text-center">
+                                    <span class="px-2 py-1 bg-amber-100 text-amber-800 text-[10px] font-bold rounded uppercase">Chờ duyệt</span>
+                                </td>
+                            </tr>
+
+                            <!-- Row 3: Positive Discrepancy -->
+                            <tr class="bg-tertiary/5 hover:bg-tertiary/10 transition-colors">
+                                <td class="px-6 py-4">
+                                    <div class="flex flex-col">
+                                        <span class="text-sm font-bold">Nước mắm Nam Ngư Đệ Nhị (Chai 750ml)</span>
+                                        <span class="text-[10px] text-muted-foreground font-mono">SKU: NM-NN-750</span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 text-center text-sm font-semibold">85</td>
+                                <td class="px-6 py-4 text-center">
+                                    <input type="number" value="86" class="w-20 px-2 py-1 bg-white border border-tertiary/30 rounded text-center text-sm font-bold text-tertiary focus:ring-2 focus:ring-tertiary/20 outline-none">
+                                </td>
+                                <td class="px-6 py-4 text-center text-sm font-bold text-tertiary">+1</td>
+                                <td class="px-6 py-4">
+                                    <select class="w-full bg-white border border-border rounded text-xs px-2 py-1 outline-none">
+                                        <option>Trả hàng dư từ khách</option>
+                                        <option selected>Quên quét mã khi nhập</option>
+                                        <option>Kiểm đếm nhầm</option>
+                                        <option>Khác...</option>
+                                    </select>
+                                </td>
+                                <td class="px-6 py-4 text-center">
+                                    <span class="px-2 py-1 bg-amber-100 text-amber-800 text-[10px] font-bold rounded uppercase">Chờ duyệt</span>
+                                </td>
+                            </tr>
+
+                            <!-- Row 4: Partial Entry -->
+                            <tr class="hover:bg-muted/30 transition-colors">
+                                <td class="px-6 py-4">
+                                    <div class="flex flex-col">
+                                        <span class="text-sm font-bold">Mì Hảo Hảo Tôm Chua Cay (Thùng 30 gói)</span>
+                                        <span class="text-[10px] text-muted-foreground font-mono">SKU: MI-HH-TCC</span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 text-center text-sm font-semibold">24</td>
+                                <td class="px-6 py-4 text-center">
+                                    <input type="number" placeholder="..." class="w-20 px-2 py-1 bg-white border border-border rounded text-center text-sm focus:ring-2 focus:ring-primary/20 outline-none">
+                                </td>
+                                <td class="px-6 py-4 text-center text-sm font-bold text-muted-foreground">-</td>
+                                <td class="px-6 py-4 text-sm text-muted-foreground italic">Đang kiểm...</td>
+                                <td class="px-6 py-4 text-center">
+                                    <iconify-icon icon="lucide:circle-dashed" class="text-slate-300 text-xl animate-spin"></iconify-icon>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <!-- Summary Footer -->
+                <div class="mt-auto bg-muted/20 border-t border-border p-4 flex items-center justify-between">
+                    <div class="flex gap-6">
+                        <div class="flex items-center gap-2">
+                            <span class="w-3 h-3 bg-tertiary rounded-full"></span>
+                            <span class="text-xs font-medium text-slate-600">Khớp: 124</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-3 h-3 bg-destructive rounded-full"></span>
+                            <span class="text-xs font-medium text-slate-600">Lệch: 2</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-3 h-3 bg-slate-300 rounded-full"></span>
+                            <span class="text-xs font-medium text-slate-600">Chưa kiểm: 12</span>
+                        </div>
+                    </div>
+                    <div class="text-sm font-medium">
+                        Giá trị chênh lệch dự kiến: <span class="text-destructive font-bold">-185,000đ</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Side Panel for Approval -->
+        <div class="absolute right-6 bottom-24 w-80 bg-card border border-border shadow-2xl rounded-2xl p-5 hidden lg:block">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-sm font-bold">Ghi chú kiểm kho</h3>
+                <button class="text-muted-foreground hover:text-foreground"><iconify-icon icon="lucide:x"></iconify-icon></button>
+            </div>
+            <div class="space-y-4">
+                <div class="p-3 bg-muted/50 rounded-lg">
+                    <p class="text-[10px] text-muted-foreground uppercase font-bold mb-1">Người phụ trách kiểm</p>
+                    <div class="flex items-center gap-2">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" class="w-6 h-6 rounded-full bg-primary/10">
+                        <span class="text-xs font-medium">Lê Thanh Hùng</span>
+                    </div>
+                </div>
+                <div class="p-3 border border-amber-200 bg-amber-50 rounded-lg">
+                    <p class="text-[10px] text-amber-800 uppercase font-bold mb-1">Báo cáo nhanh</p>
+                    <p class="text-xs leading-relaxed text-amber-900 font-medium">Phát hiện 2 lon sữa đặc bị móp do lỗi vận chuyển xếp chồng. Đã tách riêng ra khu vực hàng lỗi.</p>
+                </div>
+                <div class="pt-2">
+                    <p class="text-[10px] text-muted-foreground uppercase font-bold mb-2 text-center italic">Xác nhận phê duyệt điều chỉnh tồn</p>
+                    <div class="flex gap-2">
+                        <button class="flex-1 py-2 bg-destructive/10 text-destructive rounded-lg text-xs font-bold hover:bg-destructive hover:text-white transition-all">Hủy bỏ</button>
+                        <button class="flex-1 py-2 bg-primary text-white rounded-lg text-xs font-bold hover:opacity-90 shadow-md">Phê duyệt</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="p-4 bg-muted/10 border-t border-border text-center text-[10px] text-slate-400">
+            Dữ liệu tồn kho thực tế sẽ tự động cập nhật vào hệ thống ngay sau khi Quản lý nhấn "Phê duyệt".
+        </footer>
+    </div>
+</body>
+</html>

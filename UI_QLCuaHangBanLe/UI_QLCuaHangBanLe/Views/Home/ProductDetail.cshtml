@@ -1,0 +1,221 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chi tiết sản phẩm</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Poppins:wght@100..900&family=Fira+Code:wght@300..700&family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://code.iconify.design/iconify-icon/3.0.0/iconify-icon.min.js"></script>
+    <style type="text/tailwindcss">
+      @@theme inline {
+        --color-background: var(--background);
+        --color-foreground: var(--foreground);
+        --color-primary: var(--primary);
+        --color-primary-foreground: var(--primary-foreground);
+        --color-secondary: var(--secondary);
+        --color-secondary-foreground: var(--secondary-foreground);
+        --color-tertiary: var(--tertiary);
+        --color-muted: var(--muted);
+        --color-muted-foreground: var(--muted-foreground);
+        --color-accent: var(--accent);
+        --color-destructive: var(--destructive);
+        --color-card: var(--card);
+        --color-card-foreground: var(--card-foreground);
+        --color-border: var(--border);
+        --color-input: var(--input);
+        --color-ring: var(--ring);
+        --radius-sm: calc(var(--radius) - 4px);
+        --radius-md: calc(var(--radius) - 2px);
+        --radius-lg: var(--radius);
+        --font-family-sans: var(--font-sans);
+        --font-family-heading: var(--font-heading);
+      }
+      :root {
+        --card: #ffffff;
+        --foreground: #0f172a;
+        --border: #e2e8f0;
+        --primary: #1e293b;
+        --secondary: #64748b;
+        --input: #e2e8f0;
+        --ring: #2563eb;
+        --background: #f8fafc;
+        --radius: 0.5rem;
+        --tertiary: #10b981;
+      }
+    </style>
+</head>
+<body>
+    <div class="min-h-screen w-full bg-background flex flex-col relative font-sans text-foreground">
+        <header class="border-b border-border bg-card px-6 py-4 flex items-center justify-between sticky top-0 z-10">
+            <div class="flex items-center gap-4">
+                <button class="p-2 hover:bg-muted rounded-lg transition-colors">
+                    <iconify-icon icon="lucide:arrow-left" class="text-xl"></iconify-icon>
+                </button>
+                <div>
+                    <h1 class="text-xl font-heading font-bold">Chi tiết sản phẩm</h1>
+                    <p class="text-xs text-muted-foreground font-mono">Mã SKU: PROD-90210</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <button class="px-4 py-2 border border-border bg-card rounded-lg hover:bg-muted transition-colors text-sm font-medium flex items-center gap-2">
+                    <iconify-icon icon="lucide:pencil"></iconify-icon>
+                    Sửa thông tin
+                </button>
+                <button class="px-4 py-2 bg-destructive/10 text-destructive rounded-lg hover:bg-destructive/20 transition-colors text-sm font-medium flex items-center gap-2">
+                    <iconify-icon icon="lucide:ban"></iconify-icon>
+                    Ngừng kinh doanh
+                </button>
+            </div>
+        </header>
+
+        <main class="flex-1 p-6 max-w-5xl mx-auto w-full grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Cột trái: Thông tin hiện tại -->
+            <div class="lg:col-span-2 space-y-6">
+                <div class="bg-card rounded-xl border border-border shadow-sm overflow-hidden">
+                    <div class="p-6 border-b border-border flex items-center justify-between">
+                        <h2 class="font-heading font-bold text-lg">Thông tin hiện tại</h2>
+                        <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-tertiary/10 text-tertiary">Đang kinh doanh</span>
+                    </div>
+                    <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-y-6 gap-x-8">
+                        <div>
+                            <p class="text-xs text-muted-foreground uppercase font-bold tracking-wider mb-1">Tên đầy đủ</p>
+                            <p class="text-base font-medium">Hạt cà phê Arabica cao cấp</p>
+                        </div>
+                        <div>
+                            <p class="text-xs text-muted-foreground uppercase font-bold tracking-wider mb-1">Danh mục</p>
+                            <p class="text-base font-medium">Đồ uống</p>
+                        </div>
+                        <div>
+                            <p class="text-xs text-muted-foreground uppercase font-bold tracking-wider mb-1">Đơn vị tính</p>
+                            <p class="text-base font-medium">Túi (500g)</p>
+                        </div>
+                        <div>
+                            <p class="text-xs text-muted-foreground uppercase font-bold tracking-wider mb-1">Cập nhật lần cuối</p>
+                            <p class="text-base font-medium">24/10/2023 • 14:30</p>
+                        </div>
+                        <div class="p-4 bg-muted/20 rounded-lg border border-border">
+                            <p class="text-xs text-muted-foreground uppercase font-bold tracking-wider mb-1">Giá vốn</p>
+                            <p class="text-xl font-bold">12.50 $</p>
+                        </div>
+                        <div class="p-4 bg-tertiary/5 rounded-lg border border-tertiary/20">
+                            <p class="text-xs text-muted-foreground uppercase font-bold tracking-wider mb-1">Giá bán</p>
+                            <p class="text-xl font-bold text-tertiary">24.99 $</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nhật ký thay đổi Section -->
+                <div class="bg-card rounded-xl border border-border shadow-sm overflow-hidden">
+                    <div class="p-6 border-b border-border flex items-center justify-between">
+                        <h2 class="font-heading font-bold text-lg">Nhật ký thay đổi (Lịch sử)</h2>
+                        <button class="text-sm text-blue-600 font-medium hover:underline">Xem tất cả</button>
+                    </div>
+                    <div class="p-6">
+                        <div class="space-y-8 relative before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-0.5 before:bg-border">
+
+                            <!-- Item 1 -->
+                            <div class="relative pl-8">
+                                <div class="absolute left-0 top-1.5 w-6 h-6 rounded-full bg-primary flex items-center justify-center ring-4 ring-background">
+                                    <iconify-icon icon="lucide:tag" class="text-white text-xs"></iconify-icon>
+                                </div>
+                                <div class="flex flex-col md:flex-row md:items-center justify-between gap-2">
+                                    <div>
+                                        <p class="text-sm font-bold">Cập nhật giá bán</p>
+                                        <p class="text-xs text-muted-foreground mt-1">
+                                            Thay đổi từ <span class="line-through">22.50 $</span> thành <span class="text-tertiary font-bold">24.99 $</span>
+                                        </p>
+                                    </div>
+                                    <div class="text-right">
+                                        <p class="text-xs font-medium">Quản trị: Sarah J.</p>
+                                        <p class="text-[10px] text-muted-foreground uppercase">24/10/2023 • 14:30</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Item 2 -->
+                            <div class="relative pl-8">
+                                <div class="absolute left-0 top-1.5 w-6 h-6 rounded-full bg-muted flex items-center justify-center ring-4 ring-background">
+                                    <iconify-icon icon="lucide:pencil" class="text-muted-foreground text-xs"></iconify-icon>
+                                </div>
+                                <div class="flex flex-col md:flex-row md:items-center justify-between gap-2">
+                                    <div>
+                                        <p class="text-sm font-bold">Sửa đổi tên sản phẩm</p>
+                                        <p class="text-xs text-muted-foreground mt-1">
+                                            Cập nhật văn bản mô tả để đồng bộ với chiến dịch marketing.
+                                        </p>
+                                    </div>
+                                    <div class="text-right">
+                                        <p class="text-xs font-medium">Quản trị: Sarah J.</p>
+                                        <p class="text-[10px] text-muted-foreground uppercase">12/10/2023 • 09:15</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Item 3 -->
+                            <div class="relative pl-8">
+                                <div class="absolute left-0 top-1.5 w-6 h-6 rounded-full bg-tertiary flex items-center justify-center ring-4 ring-background">
+                                    <iconify-icon icon="lucide:plus" class="text-white text-xs"></iconify-icon>
+                                </div>
+                                <div class="flex flex-col md:flex-row md:items-center justify-between gap-2">
+                                    <div>
+                                        <p class="text-sm font-bold">Khởi tạo sản phẩm</p>
+                                        <p class="text-xs text-muted-foreground mt-1">
+                                            Nhập dữ liệu ban đầu vào hệ thống sổ cái kỹ thuật số.
+                                        </p>
+                                    </div>
+                                    <div class="text-right">
+                                        <p class="text-xs font-medium">Bot Hệ thống</p>
+                                        <p class="text-[10px] text-muted-foreground uppercase">01/09/2023 • 08:00</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cột phải: Sidebar Thao tác nhanh -->
+            <div class="space-y-6">
+                <div class="bg-card rounded-xl border border-border shadow-sm p-6">
+                    <h3 class="font-bold text-sm uppercase tracking-widest text-muted-foreground mb-4">Thao tác nhanh</h3>
+                    <div class="space-y-3">
+                        <button class="w-full flex items-center justify-between p-3 border border-border rounded-lg hover:bg-muted transition-colors text-sm font-medium group">
+                            <span class="flex items-center gap-3">
+                                <iconify-icon icon="lucide:printer" class="text-muted-foreground group-hover:text-primary"></iconify-icon>
+                                In nhãn giá
+                            </span>
+                            <iconify-icon icon="lucide:chevron-right" class="text-muted-foreground"></iconify-icon>
+                        </button>
+                        <button class="w-full flex items-center justify-between p-3 border border-border rounded-lg hover:bg-muted transition-colors text-sm font-medium group">
+                            <span class="flex items-center gap-3">
+                                <iconify-icon icon="lucide:refresh-cw" class="text-muted-foreground group-hover:text-primary"></iconify-icon>
+                                Đồng bộ với kệ hàng
+                            </span>
+                            <iconify-icon icon="lucide:chevron-right" class="text-muted-foreground"></iconify-icon>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-primary text-primary-foreground rounded-xl shadow-lg p-6">
+                    <div class="flex items-center gap-3 mb-4">
+                        <iconify-icon icon="lucide:info" class="text-2xl text-tertiary"></iconify-icon>
+                        <h3 class="font-bold">Ghi chú nhân viên</h3>
+                    </div>
+                    <p class="text-sm opacity-90 leading-relaxed italic">
+                        "Sản phẩm này nằm trong chương trình khuyến mãi Cà phê cao cấp Quý 4. Đảm bảo nhãn mác thể hiện rõ nguồn gốc Arabica."
+                    </p>
+                    <div class="mt-4 pt-4 border-t border-white/10 flex items-center gap-2">
+                        <div class="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center text-[10px]">MJ</div>
+                        <span class="text-xs opacity-70">Mark Johnson, Quản lý tầng</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

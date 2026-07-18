@@ -1,0 +1,121 @@
+﻿<!-- Breadcrumb -->
+<nav class="flex items-center gap-2 text-xs text-secondary mb-6">
+    <a href="#" class="hover:text-primary transition-colors">Hệ thống</a>
+    <iconify-icon icon="lucide:chevron-right"></iconify-icon>
+    <a href="#" class="hover:text-primary transition-colors">Danh sách chi nhánh</a>
+    <iconify-icon icon="lucide:chevron-right"></iconify-icon>
+    <span class="text-slate-900 font-bold">Lập hồ sơ mới</span>
+</nav>
+
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+    <div>
+        <h2 class="text-3xl font-heading font-bold text-slate-900 tracking-tight">Lập Hồ Sơ Chi Nhánh Mới</h2>
+        <p class="text-secondary text-sm mt-1">Hoàn tất các bước thông tin dưới đây để kích hoạt điểm kinh doanh mới.</p>
+    </div>
+</div>
+
+<form method="post" action="/Home/ThemChiNhanh" class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+    <!-- Left Column: Forms -->
+    <div class="lg:col-span-2 space-y-6">
+        <!-- Basic Info Card -->
+        <div class="bg-white p-8 rounded-2xl border border-border shadow-sm">
+            <div class="flex items-center gap-3 mb-8 pb-4 border-b border-muted">
+                <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                    <iconify-icon icon="lucide:store" class="text-xl"></iconify-icon>
+                </div>
+                <h3 class="text-lg font-heading font-bold text-slate-900">Thông tin vận hành</h3>
+            </div>
+
+            <div class="grid grid-cols-1 gap-6">
+                <div>
+                    <label class="block text-xs font-extrabold text-secondary uppercase tracking-wider mb-2">Tên chi nhánh <span class="text-red-500">*</span></label>
+                    <input type="text" name="TenCH" required placeholder="VD: Chi nhánh Quận 10 - Sư Vạn Hạnh" class="w-full px-4 py-3 rounded-xl border border-border bg-muted/30 focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-extrabold text-secondary uppercase tracking-wider mb-2">Địa chỉ trụ sở <span class="text-red-500">*</span></label>
+                    <textarea name="DiaChi" required rows="3" placeholder="Địa chỉ chi tiết để phục vụ việc chuyển giao hàng hóa..." class="w-full px-4 py-3 rounded-xl border border-border bg-muted/30 focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all resize-none"></textarea>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-xs font-extrabold text-secondary uppercase tracking-wider mb-2">Hotline chi nhánh <span class="text-red-500">*</span></label>
+                        <div class="relative">
+                            <iconify-icon icon="lucide:phone" class="absolute left-4 top-1/2 -translate-y-1/2 text-secondary"></iconify-icon>
+                            <input type="tel" name="SDT" required placeholder="028 XXXX XXXX" class="w-full pl-11 pr-4 py-3 rounded-xl border border-border bg-muted/30 focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-extrabold text-secondary uppercase tracking-wider mb-2">Quản lý trực tiếp <span class="text-red-500">*</span></label>
+                        <div class="relative">
+                            <iconify-icon icon="lucide:user-check" class="absolute left-4 top-1/2 -translate-y-1/2 text-secondary"></iconify-icon>
+                            <input type="text" name="QuanLy" placeholder="Nhập tên người chịu trách nhiệm" class="w-full pl-11 pr-4 py-3 rounded-xl border border-border bg-muted/30 focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Signature Card -->
+        <div class="bg-white p-8 rounded-2xl border border-border shadow-sm">
+            <div class="flex items-center gap-3 mb-6 pb-4 border-b border-muted">
+                <div class="w-10 h-10 rounded-full bg-amber-100 flex items-center justify-center text-amber-600">
+                    <iconify-icon icon="lucide:shield-check" class="text-xl"></iconify-icon>
+                </div>
+                <div>
+                    <h3 class="text-lg font-heading font-bold text-slate-900 leading-none">Xác nhận pháp lý</h3>
+                    <p class="text-xs text-secondary mt-1">Ký điện tử để hoàn tất thủ tục kích hoạt.</p>
+                </div>
+            </div>
+
+            <div class="border-2 border-dashed border-border rounded-2xl bg-muted/20 h-56 flex flex-col items-center justify-center relative group cursor-crosshair hover:bg-white transition-all">
+                <iconify-icon icon="lucide:pencil" class="text-4xl text-slate-300 mb-2 group-hover:scale-110 transition-transform"></iconify-icon>
+                <span class="text-sm font-medium text-secondary">Vẽ chữ ký của bạn tại đây</span>
+                <button class="mt-4 px-4 py-2 bg-white border border-border rounded-lg text-xs font-bold shadow-sm hover:shadow-md transition-all">Sử dụng chữ ký mẫu</button>
+            </div>
+            <div class="flex justify-between items-center mt-4">
+                <p class="text-[10px] text-secondary italic max-w-xs">Bằng việc ký, bạn cam kết các thông tin trên là chính xác và chịu trách nhiệm trước ban quản trị.</p>
+                <button class="text-xs text-red-500 font-bold hover:underline">Xóa vùng ký</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Column: Info & Actions -->
+    <div class="space-y-6">
+        <div class="bg-indigo-600 rounded-2xl p-6 text-white shadow-lg shadow-indigo-200">
+            <h4 class="font-heading font-bold mb-4 flex items-center gap-2 uppercase tracking-widest text-xs opacity-80">
+                <iconify-icon icon="lucide:info" class="text-lg"></iconify-icon>
+                Quy trình kích hoạt
+            </h4>
+            <ul class="space-y-4">
+                <li class="flex gap-3">
+                    <div class="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center text-[10px] font-bold shrink-0">1</div>
+                    <p class="text-xs leading-relaxed">Hệ thống sẽ tạo mã định danh <b>ID: CN-XXX</b> ngay sau khi lưu.</p>
+                </li>
+                <li class="flex gap-3">
+                    <div class="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center text-[10px] font-bold shrink-0">2</div>
+                    <p class="text-xs leading-relaxed">Thông báo được gửi tới <b>Bộ phận Kho</b> để điều phối thiết bị.</p>
+                </li>
+                <li class="flex gap-3">
+                    <div class="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center text-[10px] font-bold shrink-0">3</div>
+                    <p class="text-xs leading-relaxed"><b>Quản lý khu vực</b> sẽ nhận email xác nhận lịch rà soát đầu tiên.</p>
+                </li>
+            </ul>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-border shadow-sm space-y-3">
+            <button type="submit" class="w-full bg-primary text-white py-4 rounded-xl font-bold flex items-center justify-center gap-3 shadow-lg shadow-primary/20 hover:translate-y-[-2px] active:translate-y-[0px] transition-all">
+                <iconify-icon icon="lucide:check-circle" class="text-xl"></iconify-icon>
+                Lưu & Kích hoạt chi nhánh
+            </button>
+            <a href="/Home/ChiNhanh" class="block w-full text-center bg-white text-secondary border border-border py-4 rounded-xl font-bold hover:bg-muted transition-colors">
+                Hủy bỏ & Thoát
+            </a>
+        </div>
+
+        <div class="p-4 bg-amber-50 rounded-xl border border-amber-100 flex gap-3">
+            <iconify-icon icon="lucide:alert-triangle" class="text-amber-500 text-xl shrink-0 mt-0.5"></iconify-icon>
+            <p class="text-[11px] text-amber-700 leading-normal font-medium">Lưu ý: Sau khi kích hoạt, bạn không thể xóa chi nhánh mà chỉ có thể thay đổi trạng thái sang "Ngừng hoạt động".</p>
+        </div>
+    </div>
+</form>

@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Customer Registration</title>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet" />
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Icons -->
+    <script src="https://code.iconify.design/iconify-icon/3.0.0/iconify-icon.min.js"></script>
+
+    <style type="text/tailwindcss">
+        :root {
+            --background: #f8fafc;
+            --card: #ffffff;
+            --border: #e2e8f0;
+            --primary: #1e293b;
+            --primary-foreground: #ffffff;
+            --muted: #f1f5f9;
+            --muted-foreground: #64748b;
+            --destructive: #ef4444;
+        }
+    </style>
+</head>
+
+<body class="bg-[var(--background)] font-[Inter]">
+
+    <div class="min-h-screen flex flex-col">
+
+        <!-- Header -->
+        <header class="bg-white border-b border-[var(--border)] px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <button class="p-2 hover:bg-[var(--muted)] rounded-lg">
+                    <iconify-icon icon="lucide:arrow-left"></iconify-icon>
+                </button>
+                <div>
+                    <h1 class="text-xl font-bold">Đăng ký thành viên</h1>
+                    <p class="text-sm text-[var(--muted-foreground)]">Tạo hồ sơ khách hàng mới</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main -->
+        <main class="flex-1 flex items-center justify-center p-6">
+            <div class="w-full max-w-2xl bg-white border border-[var(--border)] rounded-xl shadow-sm p-8 space-y-6">
+
+                <h2 class="text-lg font-bold border-b pb-4">Thông tin khách hàng</h2>
+
+                <!-- Form -->
+                <form method="post" action="/Home/DKThanhVien" class="space-y-5">
+
+                    <!-- Name -->
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">Họ và tên</label>
+                        <input type="text" name="HoTen" required placeholder="Nhập họ tên khách hàng"
+                               class="w-full px-4 py-2.5 border rounded-lg focus:ring-2 focus:ring-[var(--primary)] outline-none" />
+                    </div>
+
+                    <!-- Phone -->
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">
+                            Số điện thoại <span class="text-red-500">*</span>
+                        </label>
+                        <input type="tel" name="SDT" required placeholder="Nhập số điện thoại"
+                               class="w-full px-4 py-2.5 border rounded-lg focus:ring-2 focus:ring-[var(--primary)] outline-none" />
+
+                        <!-- Error -->
+                        <p class="text-sm text-red-500 mt-1 hidden">
+                            Số điện thoại đã tồn tại
+                        </p>
+                    </div>
+
+                    <!-- DOB -->
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">Ngày sinh</label>
+                        <input type="date" name="NgaySinh"
+                               class="w-full px-4 py-2.5 border rounded-lg focus:ring-2 focus:ring-[var(--primary)] outline-none" />
+                    </div>
+
+                    <!-- Membership -->
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">Hạng thẻ</label>
+                        <select name="HangThe" class="w-full px-4 py-2.5 border rounded-lg focus:ring-2 focus:ring-[var(--primary)] outline-none">
+                            <option value="Silver">Silver</option>
+                            <option value="Gold">Gold</option>
+                            <option value="Platinum">Platinum</option>
+                        </select>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="flex justify-end gap-3 pt-4">
+                        <a href="/Home/DSThanhVien" class="px-4 py-2 border rounded-lg hover:bg-[var(--muted)] inline-block text-center flex items-center">
+                            Hủy
+                        </a>
+
+                        <button type="submit"
+                                class="px-6 py-2 bg-[var(--primary)] text-white rounded-lg font-bold hover:opacity-90 flex items-center gap-2">
+                            <iconify-icon icon="lucide:check"></iconify-icon>
+                            Lưu và Xác nhận
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+        </main>
+
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div class="fixed inset-0 bg-black/40 flex items-center justify-center hidden">
+
+        <div class="bg-white rounded-xl shadow-lg w-full max-w-md p-6 space-y-4">
+
+            <h3 class="text-lg font-bold">Xác nhận thông tin</h3>
+
+            <div class="text-sm space-y-2">
+                <p><strong>Họ tên:</strong> Nguyễn Văn A</p>
+                <p><strong>SĐT:</strong> 0901234567</p>
+                <p><strong>Ngày sinh:</strong> 01/01/2000</p>
+                <p><strong>Hạng thẻ:</strong> Silver</p>
+            </div>
+
+            <div class="flex justify-end gap-3 pt-4">
+                <button class="px-4 py-2 border rounded-lg">Chỉnh sửa</button>
+                <button class="px-6 py-2 bg-[var(--primary)] text-white rounded-lg font-bold">
+                    Xác nhận
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!-- Stats Overview -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div class="bg-card p-4 rounded-xl border border-border shadow-sm">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-medium text-muted-foreground uppercase tracking-wider">Tổng sản phẩm</span>
+                        <iconify-icon icon="lucide:package" class="text-primary text-xl"></iconify-icon>
+                    </div>
+                    <p class="text-2xl font-heading font-bold">1,248</p>
+                    <p class="text-xs text-tertiary mt-1 flex items-center gap-1">
+                        <iconify-icon icon="lucide:arrow-up-right"></iconify-icon> +12 sản phẩm mới
+                    </p>
+                </div>
+                <div class="bg-card p-4 rounded-xl border border-border shadow-sm border-l-4 border-l-destructive">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-medium text-muted-foreground uppercase tracking-wider">Cảnh báo tồn thấp</span>
+                        <iconify-icon icon="lucide:circle-alert" class="text-destructive text-xl"></iconify-icon>
+                    </div>
+                    <p class="text-2xl font-heading font-bold text-destructive">24</p>
+                    <p class="text-xs text-muted-foreground mt-1">Cần nhập hàng ngay</p>
+                </div>
+                <div class="bg-card p-4 rounded-xl border border-border shadow-sm">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-medium text-muted-foreground uppercase tracking-wider">Phiếu chờ duyệt</span>
+                        <iconify-icon icon="lucide:clipboard-check" class="text-accent text-xl"></iconify-icon>
+                    </div>
+                    <p class="text-2xl font-heading font-bold">08</p>
+                    <p class="text-xs text-muted-foreground mt-1">Đề xuất mua hàng</p>
+                </div>
+                <div class="bg-card p-4 rounded-xl border border-border shadow-sm">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-medium text-muted-foreground uppercase tracking-wider">Giá trị tồn kho</span>
+                        <iconify-icon icon="lucide:credit-card" class="text-tertiary text-xl"></iconify-icon>
+                    </div>
+                    <p class="text-2xl font-heading font-bold">4.2B</p>
+                    <p class="text-xs text-muted-foreground mt-1">VNĐ (Ước tính)</p>
+                </div>
+            </div>
+
+            <!-- Inventory Table Section -->
+            <div class="bg-card rounded-xl border border-border shadow-sm overflow-hidden flex flex-col">
+                <div class="p-4 border-b border-border flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-lg font-heading font-semibold">Danh sách Tồn kho Chi tiết</h2>
+                        <p class="text-xs text-muted-foreground">Theo dõi và quản lý số lượng tồn kho theo thời gian thực</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <div class="relative">
+                            <iconify-icon icon="lucide:search" class="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"></iconify-icon>
+                            <input type="text" placeholder="Tìm mã, tên sản phẩm..." class="pl-9 pr-4 py-2 bg-muted border border-input rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary w-full md:w-64">
+                        </div>
+                        <a href="/Home/KiemKeKho" class="flex items-center gap-2 px-4 py-2 bg-secondary text-white rounded-lg text-sm font-medium hover:opacity-90 transition-opacity">
+                            <iconify-icon icon="lucide:clipboard-list"></iconify-icon>
+                            Kiểm kê kho
+                        </a>
+                        <a href="/Home/ThemPhieuDeXuat" class="flex items-center gap-2 px-4 py-2 bg-tertiary text-white rounded-lg text-sm font-medium hover:opacity-90 transition-opacity">
+                            <iconify-icon icon="lucide:file-plus-2"></iconify-icon>
+                            Phiếu đề xuất
+                        </a>
+                        <a href="/Home/ThemPhieuNhapKho" class="flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-lg text-sm font-medium hover:opacity-90 transition-opacity">
+                            <iconify-icon icon="lucide:package-plus"></iconify-icon>
+                            Phiếu nhập kho
+                        </a>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-muted/50 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+                                <th class="px-6 py-3 border-b border-border">Mã SP</th>
+                                <th class="px-6 py-3 border-b border-border">Tên Sản Phẩm</th>
+                                <th class="px-6 py-3 border-b border-border">ĐVT</th>
+                                <th class="px-6 py-3 border-b border-border text-right">Tồn hiện tại</th>
+                                <th class="px-6 py-3 border-b border-border text-right">Ngưỡng tối thiểu</th>
+                                <th class="px-6 py-3 border-b border-border text-center">Trạng thái</th>
+                                <th class="px-6 py-3 border-b border-border text-right">Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-sm divide-y divide-border">
+                            <tr class="hover:bg-muted/30 transition-colors">
+                                <td class="px-6 py-4 font-medium">SP-00124</td>
+                                <td class="px-6 py-4">Sữa Tươi Tiệt Trùng Vinamilk 1L</td>
+                                <td class="px-6 py-4 text-muted-foreground">Hộp</td>
+                                <td class="px-6 py-4 text-right font-semibold">1,240</td>
+                                <td class="px-6 py-4 text-right">200</td>
+                                <td class="px-6 py-4 text-center">
+                                    <span class="px-2 py-1 bg-tertiary/10 text-tertiary text-[10px] font-bold rounded-full uppercase">Đủ hàng</span>
+                                </td>
+                                <td class="px-6 py-4 text-right">
+                                    <button class="text-primary hover:underline font-medium">Lịch sử</button>
+                                </td>
+                            </tr>
+                            <tr class="bg-destructive/5 hover:bg-destructive/10 transition-colors">
+                                <td class="px-6 py-4 font-medium">SP-00258</td>
+                                <td class="px-6 py-4">Dầu Ăn Neptune Light 2L</td>
+                                <td class="px-6 py-4 text-muted-foreground">Chai</td>
+                                <td class="px-6 py-4 text-right font-bold text-destructive">45</td>
+                                <td class="px-6 py-4 text-right">100</td>
+                                <td class="px-6 py-4 text-center">
+                                    <span class="px-2 py-1 bg-destructive/10 text-destructive text-[10px] font-bold rounded-full uppercase">Tồn thấp</span>
+                                </td>
+                                <td class="px-6 py-4 text-right">
+                                    <button class="text-primary hover:underline font-medium">Lịch sử</button>
+                                </td>
+                            </tr>
+                            <tr class="bg-accent/5 hover:bg-accent/10 transition-colors">
+                                <td class="px-6 py-4 font-medium">SP-00369</td>
+                                <td class="px-6 py-4">Gạo Thơm ST25 Túi 5kg</td>
+                                <td class="px-6 py-4 text-muted-foreground">Túi</td>
+                                <td class="px-6 py-4 text-right font-semibold text-accent">62</td>
+                                <td class="px-6 py-4 text-right">60</td>
+                                <td class="px-6 py-4 text-center">
+                                    <span class="px-2 py-1 bg-accent/10 text-accent text-[10px] font-bold rounded-full uppercase">Sắp hết</span>
+                                </td>
+                                <td class="px-6 py-4 text-right">
+                                    <button class="text-primary hover:underline font-medium">Lịch sử</button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-muted/30 transition-colors">
+                                <td class="px-6 py-4 font-medium">SP-00412</td>
+                                <td class="px-6 py-4">Bột Giặt Omo Matic 4kg</td>
+                                <td class="px-6 py-4 text-muted-foreground">Túi</td>
+                                <td class="px-6 py-4 text-right font-semibold">420</td>
+                                <td class="px-6 py-4 text-right">50</td>
+                                <td class="px-6 py-4 text-center">
+                                    <span class="px-2 py-1 bg-tertiary/10 text-tertiary text-[10px] font-bold rounded-full uppercase">Đủ hàng</span>
+                                </td>
+                                <td class="px-6 py-4 text-right">
+                                    <button class="text-primary hover:underline font-medium">Lịch sử</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="p-4 border-t border-border flex items-center justify-between bg-muted/20">
+                    <span class="text-xs text-muted-foreground">Hiển thị 1-10 trên 1,248 sản phẩm</span>
+                    <div class="flex items-center gap-1">
+                        <button class="p-2 hover:bg-muted rounded-md text-muted-foreground disabled:opacity-50">
+                            <iconify-icon icon="lucide:chevron-left"></iconify-icon>
+                        </button>
+                        <button class="px-3 py-1 bg-primary text-white rounded-md text-xs font-medium">1</button>
+                        <button class="px-3 py-1 hover:bg-muted rounded-md text-xs font-medium">2</button>
+                        <button class="px-3 py-1 hover:bg-muted rounded-md text-xs font-medium">3</button>
+                        <button class="p-2 hover:bg-muted rounded-md text-muted-foreground">
+                            <iconify-icon icon="lucide:chevron-right"></iconify-icon>
+                        </button>
+                    </div>
+                </div>
+            </div>

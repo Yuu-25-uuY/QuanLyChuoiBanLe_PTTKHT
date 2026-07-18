@@ -1,0 +1,115 @@
+@model IEnumerable<UI_QLCuaHangBanLe.Models.SanPham>
+<!-- Header Actions -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+    <div class="flex-1 max-w-md relative">
+        <iconify-icon icon="lucide:search" class="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"></iconify-icon>
+        <input type="text" placeholder="Tìm kiếm theo mã SKU hoặc tên sản phẩm..." class="w-full pl-10 pr-4 py-2 bg-card border border-input rounded-lg focus:ring-2 focus:ring-ring outline-none transition-all">
+    </div>
+    <div class="flex items-center gap-3">
+        <button class="flex items-center gap-2 px-4 py-2 border border-border bg-card rounded-lg hover:bg-muted transition-colors text-sm font-medium">
+            <iconify-icon icon="lucide:funnel"></iconify-icon>
+            Bộ lọc
+        </button>
+        <a href="/Home/AddProduct" class="flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-lg hover:opacity-90 transition-opacity text-sm font-medium">
+            <iconify-icon icon="lucide:plus"></iconify-icon>
+            Thêm sản phẩm mới
+        </a>
+    </div>
+</div>
+
+<!-- Stats Overview -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+    <div class="bg-card p-4 rounded-xl border border-border shadow-sm">
+        <p class="text-xs text-muted-foreground uppercase tracking-wider font-semibold">Tổng số sản phẩm</p>
+        <p class="text-2xl font-bold mt-1">1,284</p>
+    </div>
+    <div class="bg-card p-4 rounded-xl border border-border shadow-sm">
+        <p class="text-xs text-muted-foreground uppercase tracking-wider font-semibold">Đang kinh doanh</p>
+        <p class="text-2xl font-bold mt-1 text-tertiary">1,150</p>
+    </div>
+    <div class="bg-card p-4 rounded-xl border border-border shadow-sm">
+        <p class="text-xs text-muted-foreground uppercase tracking-wider font-semibold">Ngừng kinh doanh</p>
+        <p class="text-2xl font-bold mt-1 text-destructive">134</p>
+    </div>
+    <div class="bg-card p-4 rounded-xl border border-border shadow-sm">
+        <p class="text-xs text-muted-foreground uppercase tracking-wider font-semibold">Cập nhật giá (24h)</p>
+        <p class="text-2xl font-bold mt-1 text-blue-600">12</p>
+    </div>
+</div>
+
+<!-- Product Table -->
+<div class="bg-card rounded-xl border border-border shadow-sm overflow-hidden">
+    <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+            <thead>
+                <tr class="bg-muted/50 border-b border-border">
+                    <th class="px-6 py-4 text-xs font-bold text-muted-foreground uppercase tracking-wider">Mã SKU / Mã SP</th>
+                    <th class="px-6 py-4 text-xs font-bold text-muted-foreground uppercase tracking-wider">Tên sản phẩm</th>
+                    <th class="px-6 py-4 text-xs font-bold text-muted-foreground uppercase tracking-wider text-center">Đơn vị</th>
+                    <th class="px-6 py-4 text-xs font-bold text-muted-foreground uppercase tracking-wider text-right">Giá nhập</th>
+                    <th class="px-6 py-4 text-xs font-bold text-muted-foreground uppercase tracking-wider text-right">Giá bán</th>
+                    <th class="px-6 py-4 text-xs font-bold text-muted-foreground uppercase tracking-wider">Phân loại</th>
+                    <th class="px-6 py-4 text-xs font-bold text-muted-foreground uppercase tracking-wider">Trạng thái</th>
+                    <th class="px-6 py-4 text-xs font-bold text-muted-foreground uppercase tracking-wider text-right">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y border-border">
+                @foreach (var item in Model)
+                {
+                    <tr class="hover:bg-muted/30 transition-colors">
+                        <td class="px-6 py-4 font-mono text-sm">SP-@item.MaSP.ToString("D3")</td>
+                        <td class="px-6 py-4 font-medium">@item.TenSP</td>
+                        <td class="px-6 py-4 text-center text-sm">@item.DVTinh</td>
+                        <td class="px-6 py-4 text-right text-sm text-muted-foreground">@String.Format("{0:0,0}", item.GiaNhap)</td>
+                        <td class="px-6 py-4 text-right text-sm font-semibold">@String.Format("{0:0,0}", item.GiaBan)</td>
+                        <td class="px-6 py-4 text-sm">@item.PhanLoai</td>
+                        <td class="px-6 py-4">
+                            @if (item.TrangThai == "Đang kinh doanh")
+                            {
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-tertiary/10 text-tertiary">
+                                    @item.TrangThai
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-destructive/10 text-destructive">
+                                    @item.TrangThai
+                                </span>
+                            }
+                        </td>
+                        <td class="px-6 py-4 text-right">
+                            <div class="flex items-center justify-end gap-2">
+                                <a href="/Home/ProductDetail/@item.MaSP" class="p-2 text-secondary hover:text-primary hover:bg-primary/5 rounded-lg transition-all inline-block" title="Xem chi tiết">
+                                    <iconify-icon icon="lucide:eye" class="text-lg"></iconify-icon>
+                                </a>
+                                <a href="/Home/UpdateProduct/@item.MaSP" class="p-2 text-secondary hover:text-primary hover:bg-primary/5 rounded-lg transition-all inline-block" title="Chỉnh sửa">
+                                    <iconify-icon icon="lucide:pencil" class="text-lg"></iconify-icon>
+                                </a>
+                                <a href="/Home/DeleteProduct/@item.MaSP" class="p-2 text-destructive hover:bg-destructive/10 rounded-lg transition-all inline-block" title="Xóa">
+                                    <iconify-icon icon="lucide:trash-2" class="text-lg"></iconify-icon>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <div class="px-6 py-4 bg-muted/20 border-t border-border flex items-center justify-between">
+        <p class="text-sm text-muted-foreground">Hiển thị 1 đến 3 trong tổng số 1,284 kết quả</p>
+        <div class="flex items-center gap-2">
+            <button class="p-2 border border-border bg-card rounded hover:bg-muted disabled:opacity-50" disabled>
+                <iconify-icon icon="lucide:chevron-left"></iconify-icon>
+            </button>
+            <button class="px-3 py-1 bg-primary text-primary-foreground rounded text-sm font-medium">1</button>
+            <button class="px-3 py-1 border border-border bg-card rounded text-sm font-medium hover:bg-muted transition-colors">2</button>
+            <button class="px-3 py-1 border border-border bg-card rounded text-sm font-medium hover:bg-muted transition-colors">3</button>
+            <button class="p-2 border border-border bg-card rounded hover:bg-muted">
+                <iconify-icon icon="lucide:chevron-right"></iconify-icon>
+            </button>
+        </div>
+    </div>
+</div>
+@section scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+}

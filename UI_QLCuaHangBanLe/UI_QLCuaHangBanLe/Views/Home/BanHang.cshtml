@@ -1,0 +1,206 @@
+@model IEnumerable<UI_QLCuaHangBanLe.Models.SanPham>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Screen</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Poppins:wght@100..900&family=Fira+Code:wght@300..700&family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://code.iconify.design/iconify-icon/3.0.0/iconify-icon.min.js"></script>
+    <style type="text/tailwindcss">
+      @@theme inline {
+        --color-background: var(--background);
+        --color-foreground: var(--foreground);
+        --color-primary: var(--primary);
+        --color-primary-foreground: var(--primary-foreground);
+        --color-secondary: var(--secondary);
+        --color-secondary-foreground: var(--secondary-foreground);
+        --color-tertiary: var(--tertiary);
+        --color-muted: var(--muted);
+        --color-muted-foreground: var(--muted-foreground);
+        --color-accent: var(--accent);
+        --color-destructive: var(--destructive);
+        --color-card: var(--card);
+        --color-card-foreground: var(--card-foreground);
+        --color-border: var(--border);
+        --color-input: var(--input);
+        --color-ring: var(--ring);
+        --radius-sm: calc(var(--radius) - 4px);
+        --radius-md: calc(var(--radius) - 2px);
+        --radius-lg: var(--radius);
+        --font-family-sans: var(--font-sans);
+        --font-family-heading: var(--font-heading);
+      }
+      :root { --tertiary: #f59e0b;
+        --card: #ffffff;
+        --primary: #1a237e;
+        --radius: 0.75rem;
+        --background: #f8fafc;
+        --ring: #1a237e;
+        --secondary: #2e7d32;
+        --input: #e2e8f0;
+        --border: #e2e8f0;
+        --foreground: #0f172a; }
+    </style>
+</head>
+<body>
+    <div class="min-h-screen w-full bg-background flex flex-col relative font-sans">
+        <!-- Header / Nav -->
+        <header class="h-16 border-b border-border bg-card px-6 flex items-center justify-between sticky top-0 z-10">
+            <div class="flex items-center gap-4">
+                <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-primary-foreground">
+                    <iconify-icon icon="lucide:layout-dashboard" class="text-2xl"></iconify-icon>
+                </div>
+                <h1 class="text-xl font-heading font-bold text-foreground">POS System</h1>
+            </div>
+            <div class="flex items-center gap-6">
+                <div class="flex items-center gap-2 text-muted-foreground">
+                    <iconify-icon icon="lucide:clock" class="text-lg"></iconify-icon>
+                    <span class="text-sm font-medium">14:45 PM | 24/05/2024</span>
+                </div>
+                <div class="flex items-center gap-3 border-l border-border pl-6">
+                    <div class="text-right">
+                        <p class="text-xs text-muted-foreground">Nhân viên</p>
+                        <p class="text-sm font-semibold">Nguyễn Văn A</p>
+                    </div>
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" class="w-9 h-9 rounded-full border border-border" alt="Avatar" />
+                </div>
+            </div>
+        </header>
+
+        <main class="flex-1 flex overflow-hidden">
+            <!-- Product Catalog Section -->
+            <section class="flex-1 flex flex-col bg-muted/30 p-6 overflow-hidden">
+                <!-- Search & Barcode Area -->
+                <div class="flex gap-4 mb-6">
+                    <div class="flex-1 relative">
+                        <iconify-icon icon="lucide:search" class="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground text-xl"></iconify-icon>
+                        <input type="text" placeholder="Tìm kiếm sản phẩm hoặc quét mã vạch (F1)..." class="w-full h-12 pl-12 pr-4 bg-card border border-border rounded-xl focus:ring-2 focus:ring-primary outline-none transition-all shadow-sm" />
+                    </div>
+                    <button class="px-6 h-12 bg-primary text-primary-foreground rounded-xl flex items-center gap-2 font-semibold hover:opacity-90 transition-opacity">
+                        <iconify-icon icon="lucide:scan-barcode" class="text-xl"></iconify-icon>
+                        <span>Quét mã</span>
+                    </button>
+                </div>
+
+                <!-- Categories Filter -->
+                <div class="flex gap-2 mb-6 overflow-x-auto pb-2 scrollbar-hide">
+                    <button class="px-4 py-2 bg-primary text-primary-foreground rounded-full text-sm font-medium whitespace-nowrap">Tất cả</button>
+                    <button class="px-4 py-2 bg-card border border-border text-foreground rounded-full text-sm font-medium whitespace-nowrap hover:bg-muted transition-colors">Thực phẩm</button>
+                    <button class="px-4 py-2 bg-card border border-border text-foreground rounded-full text-sm font-medium whitespace-nowrap hover:bg-muted transition-colors">Đồ uống</button>
+                    <button class="px-4 py-2 bg-card border border-border text-foreground rounded-full text-sm font-medium whitespace-nowrap hover:bg-muted transition-colors">Hóa mỹ phẩm</button>
+                    <button class="px-4 py-2 bg-card border border-border text-foreground rounded-full text-sm font-medium whitespace-nowrap hover:bg-muted transition-colors">Gia dụng</button>
+                    <button class="px-4 py-2 bg-card border border-border text-foreground rounded-full text-sm font-medium whitespace-nowrap hover:bg-muted transition-colors">Điện tử</button>
+                </div>
+
+                <!-- Product Grid -->
+                <div class="flex-1 overflow-y-auto pr-2">
+                    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                        @foreach(var item in Model) {
+                            <div class="bg-card border border-border rounded-xl p-3 shadow-sm hover:border-primary cursor-pointer transition-all group">
+                                <div class="aspect-square bg-muted rounded-lg mb-3 flex items-center justify-center overflow-hidden">
+                                    <iconify-icon icon="lucide:image" class="text-4xl text-muted-foreground/30"></iconify-icon>
+                                </div>
+                                <h3 class="font-semibold text-sm mb-1 line-clamp-2">@item.TenSP</h3>
+                                <p class="text-primary font-bold">@String.Format("{0:0,0}đ", item.GiaBan)</p>
+                                <div class="mt-2 flex justify-between items-center opacity-0 group-hover:opacity-100 transition-opacity">
+                                    <span class="text-[10px] text-muted-foreground">@item.DVTinh</span>
+                                    <div class="w-8 h-8 bg-primary/10 text-primary rounded-full flex items-center justify-center">
+                                        <iconify-icon icon="lucide:plus"></iconify-icon>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </section>
+
+            <!-- Cart / Summary Section -->
+            <aside class="w-[400px] border-l border-border bg-card flex flex-col">
+                <div class="p-6 border-b border-border flex justify-between items-center">
+                    <h2 class="font-heading font-bold text-lg flex items-center gap-2">
+                        <iconify-icon icon="lucide:shopping-cart" class="text-primary"></iconify-icon>
+                        Đơn hàng hiện tại
+                    </h2>
+                    <button class="text-destructive hover:bg-destructive/10 p-2 rounded-lg transition-colors">
+                        <iconify-icon icon="lucide:trash-2" class="text-xl"></iconify-icon>
+                    </button>
+                </div>
+
+                <!-- Cart Items -->
+                <div class="flex-1 overflow-y-auto p-4 space-y-4">
+                    <!-- Item -->
+                    <div class="flex gap-3 bg-muted/20 p-3 rounded-xl border border-border/50">
+                        <div class="flex-1">
+                            <h4 class="text-sm font-semibold line-clamp-1">Sữa Tươi Tiệt Trùng Vinamilk 1L</h4>
+                            <p class="text-xs text-muted-foreground mb-2">32.000đ / hộp</p>
+                            <div class="flex items-center gap-3">
+                                <div class="flex items-center border border-border rounded-lg bg-card overflow-hidden">
+                                    <button class="w-8 h-8 flex items-center justify-center hover:bg-muted">-</button>
+                                    <input type="text" value="2" class="w-10 h-8 text-center text-sm font-semibold border-x border-border outline-none" />
+                                    <button class="w-8 h-8 flex items-center justify-center hover:bg-muted">+</button>
+                                </div>
+                                <span class="text-sm font-bold ml-auto">64.000đ</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Item -->
+                    <div class="flex gap-3 bg-muted/20 p-3 rounded-xl border border-border/50">
+                        <div class="flex-1">
+                            <h4 class="text-sm font-semibold line-clamp-1">Bánh Quy Oreo Socola 137g</h4>
+                            <p class="text-xs text-muted-foreground mb-2">18.500đ / gói</p>
+                            <div class="flex items-center gap-3">
+                                <div class="flex items-center border border-border rounded-lg bg-card overflow-hidden">
+                                    <button class="w-8 h-8 flex items-center justify-center hover:bg-muted">-</button>
+                                    <input type="text" value="1" class="w-10 h-8 text-center text-sm font-semibold border-x border-border outline-none" />
+                                    <button class="w-8 h-8 flex items-center justify-center hover:bg-muted">+</button>
+                                </div>
+                                <span class="text-sm font-bold ml-auto">18.500đ</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Totals & Checkout -->
+                <div class="p-6 border-t border-border bg-muted/10 space-y-4">
+                    <div class="space-y-2">
+                        <div class="flex justify-between text-sm text-muted-foreground">
+                            <span>Tạm tính</span>
+                            <span>82.500đ</span>
+                        </div>
+                        <div class="flex justify-between text-sm text-muted-foreground">
+                            <span>Giảm giá (5%)</span>
+                            <span class="text-destructive">-4.125đ</span>
+                        </div>
+                        <div class="flex justify-between text-sm text-muted-foreground">
+                            <span>Thuế (VAT 8%)</span>
+                            <span>6.270đ</span>
+                        </div>
+                        <div class="flex justify-between text-xl font-bold pt-2 border-t border-dashed border-border text-foreground">
+                            <span>Tổng cộng</span>
+                            <span class="text-primary">84.645đ</span>
+                        </div>
+                    </div>
+                    <button class="w-full py-4 bg-secondary text-white rounded-xl font-bold text-lg flex items-center justify-center gap-3 shadow-lg shadow-secondary/20 hover:opacity-90 transition-all">
+                        <iconify-icon icon="lucide:credit-card" class="text-2xl"></iconify-icon>
+                        THANH TOÁN (F2)
+                    </button>
+                </div>
+            </aside>
+        </main>
+
+        <!-- Bottom Shortcut Bar -->
+        <footer class="h-10 bg-primary/95 text-white/80 px-6 flex items-center gap-6 text-[10px] font-medium uppercase tracking-wider">
+            <div class="flex items-center gap-1"><span class="bg-white/20 px-1.5 py-0.5 rounded">F1</span> Tìm kiếm</div>
+            <div class="flex items-center gap-1"><span class="bg-white/20 px-1.5 py-0.5 rounded">F2</span> Thanh toán</div>
+            <div class="flex items-center gap-1"><span class="bg-white/20 px-1.5 py-0.5 rounded">F3</span> Khách hàng</div>
+            <div class="flex items-center gap-1"><span class="bg-white/20 px-1.5 py-0.5 rounded">F4</span> Lưu đơn</div>
+            <div class="flex items-center gap-1 ml-auto"><iconify-icon icon="lucide:wifi" class="text-secondary"></iconify-icon> Trực tuyến</div>
+        </footer>
+    </div>
+</body>
+</html>

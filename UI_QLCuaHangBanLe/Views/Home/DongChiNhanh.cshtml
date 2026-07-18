@@ -1,0 +1,247 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quy trình đóng chi nhánh - BranchHub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Plus+Jakarta+Sans:wght@200..800&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/3.0.0/iconify-icon.min.js"></script>
+    <style type="text/tailwindcss">
+      @@theme inline {
+        --color-background: var(--background);
+        --color-foreground: var(--foreground);
+        --color-primary: var(--primary);
+        --color-primary-foreground: var(--primary-foreground);
+        --color-secondary: var(--secondary);
+        --color-tertiary: var(--tertiary);
+        --color-muted: var(--muted);
+        --color-border: var(--border);
+        --color-input: var(--input);
+        --radius-lg: var(--radius);
+        --font-family-sans: var(--font-sans);
+        --font-family-heading: var(--font-heading);
+      }
+      :root {
+        --background: #F8FAFC;
+        --foreground: #1E293B;
+        --primary: #4F46E5; /* Indigo Modern */
+        --primary-foreground: #FFFFFF;
+        --secondary: #64748B;
+        --tertiary: #10B981;
+        --muted: #F1F5F9;
+        --border: #E2E8F0;
+        --input: #FFFFFF;
+        --radius: 0.75rem;
+        --font-sans: 'Inter', sans-serif;
+        --font-heading: 'Plus Jakarta Sans', sans-serif;
+      }
+    </style>
+</head>
+<body class="bg-background font-sans text-foreground">
+    <div class="min-h-screen flex flex-col">
+        <!-- Top Navigation -->
+        <header class="bg-white border-b border-border sticky top-0 z-50 shadow-sm">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-16">
+                    <div class="flex items-center gap-8">
+                        <!-- Brand -->
+                        <div class="flex items-center gap-2">
+                            <div class="bg-primary p-1.5 rounded-lg shadow-sm">
+                                <iconify-icon icon="lucide:layers" class="text-white text-xl flex"></iconify-icon>
+                            </div>
+                            <span class="text-lg font-heading font-extrabold tracking-tight text-slate-900">BRANCH<span class="text-primary">HUB</span></span>
+                        </div>
+
+                        <!-- Main Menu Links -->
+                        <nav class="hidden md:flex items-center gap-1">
+                            <a href="#" class="px-4 py-2 text-sm font-medium text-secondary hover:text-primary transition-colors">Tổng quan</a>
+                            <a href="#" class="px-4 py-2 text-sm font-medium text-secondary hover:text-primary transition-colors">Thêm chi nhánh</a>
+                            <a href="#" class="px-4 py-2 text-sm font-medium text-secondary hover:text-primary transition-colors">Rà soát định kỳ</a>
+                        </nav>
+                    </div>
+
+                    <div class="flex items-center gap-4">
+                        <div class="flex items-center gap-2 bg-muted px-3 py-1.5 rounded-lg border border-border">
+                            <iconify-icon icon="lucide:user" class="text-secondary"></iconify-icon>
+                            <span class="text-xs font-bold text-slate-700">Quản trị viên</span>
+                        </div>
+                        <button class="text-secondary hover:text-red-500 transition-colors" title="Đăng xuất">
+                            <iconify-icon icon="lucide:log-out" class="text-lg flex"></iconify-icon>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 max-w-4xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8">
+            <!-- Breadcrumb -->
+            <nav class="flex items-center gap-2 text-xs text-secondary mb-6">
+                <a href="#" class="hover:text-primary transition-colors">Chi nhánh</a>
+                <iconify-icon icon="lucide:chevron-right"></iconify-icon>
+                <a href="#" class="hover:text-primary transition-colors">Chi tiết chi nhánh Quận 1</a>
+                <iconify-icon icon="lucide:chevron-right"></iconify-icon>
+                <span class="text-slate-900 font-bold">Quy trình đóng chi nhánh</span>
+            </nav>
+
+            <!-- Header Section -->
+            <div class="mb-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div>
+                    <h2 class="text-3xl font-heading font-bold text-slate-900 tracking-tight text-primary">Quy Trình Đóng Chi Nhánh</h2>
+                    <p class="text-secondary text-sm mt-1">Xác nhận hoàn tất các thủ tục trước khi chuyển sang trạng thái "Đã đóng".</p>
+                </div>
+                <div class="bg-white p-4 rounded-2xl border border-border shadow-sm min-w-[200px]">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-[10px] font-extrabold text-secondary uppercase tracking-widest">Tiến độ tổng thể</span>
+                        <span class="text-xs font-bold text-primary">75%</span>
+                    </div>
+                    <div class="w-full h-2 bg-muted rounded-full overflow-hidden">
+                        <div class="w-3/4 h-full bg-primary shadow-[0_0_8px_rgba(79,70,229,0.4)] transition-all duration-1000"></div>
+                    </div>
+                    <p class="text-[10px] text-secondary mt-2 text-right font-medium italic">3 trên 4 bước hoàn tất</p>
+                </div>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Step 1: Sales Confirmation (Completed) -->
+                <div class="bg-white rounded-2xl border border-border shadow-sm overflow-hidden group">
+                    <div class="p-6 flex items-start gap-5">
+                        <div class="w-12 h-12 rounded-full bg-tertiary/10 flex items-center justify-center text-tertiary shrink-0 shadow-inner">
+                            <iconify-icon icon="lucide:check-circle-2" class="text-2xl"></iconify-icon>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between mb-1">
+                                <h3 class="text-lg font-heading font-bold text-slate-800">1. Xác nhận từ bộ phận bán hàng</h3>
+                                <span class="px-3 py-1 rounded-full text-[10px] font-extrabold bg-tertiary/10 text-tertiary uppercase tracking-wider">Đã hoàn tất</span>
+                            </div>
+                            <p class="text-sm text-secondary mb-4 leading-relaxed">Đã xác nhận hoàn tất giao dịch cuối cùng và bàn giao đầy đủ hóa đơn chứng từ liên quan.</p>
+                            <div class="flex items-center gap-4 py-2 border-t border-muted">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-6 h-6 rounded-full bg-muted flex items-center justify-center text-[10px] font-bold">BH</div>
+                                    <span class="text-[11px] font-semibold text-slate-600">Nguyễn Văn Bán Hàng</span>
+                                </div>
+                                <span class="text-[11px] text-secondary flex items-center gap-1">
+                                    <iconify-icon icon="lucide:calendar-check" class="text-sm"></iconify-icon>
+                                    12/10/2023 • 09:00
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2: Inventory Confirmation (Completed) -->
+                <div class="bg-white rounded-2xl border border-border shadow-sm overflow-hidden">
+                    <div class="p-6 flex items-start gap-5">
+                        <div class="w-12 h-12 rounded-full bg-tertiary/10 flex items-center justify-center text-tertiary shrink-0 shadow-inner">
+                            <iconify-icon icon="lucide:package-check" class="text-2xl"></iconify-icon>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between mb-1">
+                                <h3 class="text-lg font-heading font-bold text-slate-800">2. Xác nhận từ bộ phận kiểm kho</h3>
+                                <span class="px-3 py-1 rounded-full text-[10px] font-extrabold bg-tertiary/10 text-tertiary uppercase tracking-wider">Đã hoàn tất</span>
+                            </div>
+                            <p class="text-sm text-secondary mb-4 leading-relaxed">Hàng hóa tồn kho đã được kiểm kê, luân chuyển hoặc xử lý hủy theo quy định.</p>
+                            <div class="flex items-center gap-4 py-2 border-t border-muted">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-6 h-6 rounded-full bg-muted flex items-center justify-center text-[10px] font-bold">KK</div>
+                                    <span class="text-[11px] font-semibold text-slate-600">Trần Văn Kiểm Kho</span>
+                                </div>
+                                <span class="text-[11px] text-secondary flex items-center gap-1">
+                                    <iconify-icon icon="lucide:calendar-check" class="text-sm"></iconify-icon>
+                                    12/10/2023 • 11:30
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3: Document Checklist (In Progress) -->
+                <div class="bg-white rounded-2xl border-2 border-primary shadow-lg shadow-primary/5 overflow-hidden">
+                    <div class="p-6 flex items-start gap-5">
+                        <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary shrink-0">
+                            <iconify-icon icon="lucide:list-todo" class="text-2xl"></iconify-icon>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between mb-1">
+                                <h3 class="text-lg font-heading font-bold text-primary">3. Checklist thu hồi sổ sách</h3>
+                                <span class="px-3 py-1 rounded-full text-[10px] font-extrabold bg-primary text-white uppercase tracking-wider animate-pulse">Đang thực hiện</span>
+                            </div>
+                            <p class="text-sm text-secondary mb-6 leading-relaxed">Vui lòng kiểm tra và tích chọn các hạng mục hồ sơ vật lý đã được thu hồi về trụ sở.</p>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                <label class="flex items-center gap-3 p-3.5 rounded-xl border border-border hover:bg-muted/50 cursor-pointer transition-all bg-muted/20">
+                                    <input type="checkbox" checked class="w-5 h-5 rounded-md border-border text-primary focus:ring-primary">
+                                    <span class="text-sm font-bold text-slate-700">Sổ bán hàng chi tiết</span>
+                                </label>
+                                <label class="flex items-center gap-3 p-3.5 rounded-xl border border-border hover:bg-muted/50 cursor-pointer transition-all bg-muted/20">
+                                    <input type="checkbox" checked class="w-5 h-5 rounded-md border-border text-primary focus:ring-primary">
+                                    <span class="text-sm font-bold text-slate-700">Sổ kho định kỳ</span>
+                                </label>
+                                <label class="flex items-center gap-3 p-3.5 rounded-xl border border-primary/30 hover:bg-primary/5 cursor-pointer transition-all bg-white ring-1 ring-primary/10">
+                                    <input type="checkbox" class="w-5 h-5 rounded-md border-border text-primary focus:ring-primary">
+                                    <span class="text-sm font-bold text-primary">Sổ khách hàng thân thiết</span>
+                                </label>
+                                <label class="flex items-center gap-3 p-3.5 rounded-xl border border-primary/30 hover:bg-primary/5 cursor-pointer transition-all bg-white ring-1 ring-primary/10">
+                                    <input type="checkbox" class="w-5 h-5 rounded-md border-border text-primary focus:ring-primary">
+                                    <span class="text-sm font-bold text-primary">Hồ sơ nhân sự chi nhánh</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 4: Seals & Evidences (Not Started) -->
+                <div class="bg-slate-100 rounded-2xl border border-dashed border-slate-300 overflow-hidden opacity-60">
+                    <div class="p-6 flex items-start gap-5">
+                        <div class="w-12 h-12 rounded-full bg-slate-200 flex items-center justify-center text-slate-400 shrink-0">
+                            <iconify-icon icon="lucide:camera" class="text-2xl"></iconify-icon>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between mb-1">
+                                <h3 class="text-lg font-heading font-bold text-slate-500">4. Niêm phong & biên bản</h3>
+                                <span class="px-3 py-1 rounded-full text-[10px] font-extrabold bg-slate-200 text-slate-500 uppercase tracking-wider">Chưa bắt đầu</span>
+                            </div>
+                            <p class="text-sm text-slate-400 mb-6 leading-relaxed">Tải lên hình ảnh bằng chứng niêm phong cửa và biên bản bàn giao mặt bằng cuối cùng.</p>
+
+                            <div class="flex gap-4">
+                                <div class="w-28 h-28 rounded-xl border-2 border-dashed border-slate-300 flex flex-col items-center justify-center text-slate-400 cursor-not-allowed bg-white/50">
+                                    <iconify-icon icon="lucide:image-plus" class="text-2xl"></iconify-icon>
+                                    <span class="text-[9px] font-bold mt-2 uppercase">Ảnh niêm phong</span>
+                                </div>
+                                <div class="w-28 h-28 rounded-xl border-2 border-dashed border-slate-300 flex flex-col items-center justify-center text-slate-400 cursor-not-allowed bg-white/50">
+                                    <iconify-icon icon="lucide:file-up" class="text-2xl"></iconify-icon>
+                                    <span class="text-[9px] font-bold mt-2 uppercase">Biên bản PDF</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Bar -->
+            <div class="mt-10 bg-slate-900 text-white p-6 rounded-2xl border border-slate-800 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-start gap-4">
+                    <div class="w-10 h-10 rounded-full bg-amber-500/20 flex items-center justify-center text-amber-500 shrink-0">
+                        <iconify-icon icon="lucide:alert-circle" class="text-2xl"></iconify-icon>
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold text-white leading-tight">Yêu cầu hoàn tất quy trình</p>
+                        <p class="text-[11px] text-slate-400 mt-1 max-w-md">Bạn chỉ có thể thực hiện lệnh đóng chi nhánh khi tất cả 4 bộ phận chuyên môn đã xác thực hoàn thành trên hệ thống.</p>
+                    </div>
+                </div>
+                <button disabled class="w-full md:w-auto px-10 py-4 bg-slate-800 text-slate-500 rounded-xl font-bold flex items-center justify-center gap-3 cursor-not-allowed border border-slate-700 transition-all">
+                    <iconify-icon icon="lucide:lock-keyhole" class="text-xl"></iconify-icon>
+                    Xác nhận đóng chi nhánh
+                </button>
+            </div>
+        </main>
+
+        <footer class="py-8 text-center border-t border-border mt-auto">
+            <p class="text-[11px] text-secondary font-medium uppercase tracking-widest">© 2026 BranchHub OS — Hệ thống vận hành tập trung</p>
+        </footer>
+    </div>
+</body>
+</html>

@@ -1,0 +1,120 @@
+@model IEnumerable<UI_QLCuaHangBanLe.Models.SanPham>
+<!-- Product Catalog Section -->
+<section class="flex-1 flex flex-col bg-slate-50 p-6 overflow-hidden">
+    <!-- Search & Barcode Area -->
+    <div class="flex gap-4 mb-6">
+        <div class="flex-1 relative">
+            <iconify-icon icon="lucide:search" class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-xl"></iconify-icon>
+            <input type="text" placeholder="Tìm kiếm sản phẩm hoặc quét mã vạch (F1)..." class="w-full h-12 pl-12 pr-4 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-400 outline-none transition-all shadow-sm" />
+        </div>
+        <button class="px-6 h-12 bg-green-500 text-white rounded-xl flex items-center gap-2 font-semibold hover:bg-green-600 transition-opacity shadow">
+            <iconify-icon icon="lucide:scan-barcode" class="text-xl"></iconify-icon>
+            <span>Quét mã</span>
+        </button>
+    </div>
+
+    <!-- Categories Filter -->
+    <div class="flex gap-2 mb-6 overflow-x-auto pb-2 scrollbar-hide">
+        <button class="px-4 py-2 bg-blue-600 text-white rounded-full text-sm font-medium whitespace-nowrap shadow hover:bg-blue-700 transition-colors">Tất cả</button>
+        <button class="px-4 py-2 bg-white border border-slate-200 text-slate-700 rounded-full text-sm font-medium whitespace-nowrap hover:bg-blue-50 transition-colors">Thực phẩm</button>
+        <button class="px-4 py-2 bg-white border border-slate-200 text-slate-700 rounded-full text-sm font-medium whitespace-nowrap hover:bg-blue-50 transition-colors">Đồ uống</button>
+        <button class="px-4 py-2 bg-white border border-slate-200 text-slate-700 rounded-full text-sm font-medium whitespace-nowrap hover:bg-blue-50 transition-colors">Hóa mỹ phẩm</button>
+        <button class="px-4 py-2 bg-white border border-slate-200 text-slate-700 rounded-full text-sm font-medium whitespace-nowrap hover:bg-blue-50 transition-colors">Gia dụng</button>
+        <button class="px-4 py-2 bg-white border border-slate-200 text-slate-700 rounded-full text-sm font-medium whitespace-nowrap hover:bg-blue-50 transition-colors">Điện tử</button>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="flex-1 overflow-y-auto pr-2">
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+            @foreach (var item in Model)
+            {
+                <div class="bg-white border border-slate-200 rounded-xl p-3 shadow hover:border-blue-500 cursor-pointer transition-all group">
+                    <div class="aspect-square bg-slate-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden">
+                        <iconify-icon icon="lucide:image" class="text-4xl text-slate-300"></iconify-icon>
+                    </div>
+                    <h3 class="font-semibold text-sm mb-1 line-clamp-2">@item.TenSP</h3>
+                    <p class="text-green-600 font-bold">@String.Format("{0:0,0}₫", item.GiaBan)</p>
+                    <div class="mt-2 flex justify-between items-center opacity-0 group-hover:opacity-100 transition-opacity">
+                        <span class="text-[10px] text-slate-400">@item.DVTinh</span>
+                        <div class="w-8 h-8 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center">
+                            <iconify-icon icon="lucide:plus"></iconify-icon>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- Cart / Summary Section -->
+<aside class="w-[400px] border-l border-slate-200 bg-white flex flex-col">
+    <div class="p-6 border-b border-slate-200 flex justify-between items-center bg-slate-50">
+        <h2 class="font-heading font-bold text-lg flex items-center gap-2">
+            <iconify-icon icon="lucide:shopping-cart" class="text-blue-600"></iconify-icon>
+            Đơn hàng hiện tại
+        </h2>
+        <button class="text-red-500 hover:bg-red-100 p-2 rounded-lg transition-colors">
+            <iconify-icon icon="lucide:trash-2" class="text-xl"></iconify-icon>
+        </button>
+    </div>
+
+    <!-- Cart Items -->
+    <div class="flex-1 overflow-y-auto p-4 space-y-4">
+        <!-- Item -->
+        <div class="flex gap-3 bg-blue-50 p-3 rounded-xl border border-slate-200">
+            <div class="flex-1">
+                <h4 class="text-sm font-semibold line-clamp-1">Sữa Tươi Tiệt Trùng Vinamilk 1L</h4>
+                <p class="text-xs text-slate-500 mb-2">32.000₫ / hộp</p>
+                <div class="flex items-center gap-3">
+                    <div class="flex items-center border border-slate-200 rounded-lg bg-white overflow-hidden">
+                        <button class="w-8 h-8 flex items-center justify-center hover:bg-blue-50">-</button>
+                        <input type="text" value="2" class="w-10 h-8 text-center text-sm font-semibold border-x border-slate-200 outline-none" />
+                        <button class="w-8 h-8 flex items-center justify-center hover:bg-blue-50">+</button>
+                    </div>
+                    <span class="text-sm font-bold ml-auto text-green-600">64.000₫</span>
+                </div>
+            </div>
+        </div>
+        <!-- Item -->
+        <div class="flex gap-3 bg-blue-50 p-3 rounded-xl border border-slate-200">
+            <div class="flex-1">
+                <h4 class="text-sm font-semibold line-clamp-1">Bánh Quy Oreo Socola 137g</h4>
+                <p class="text-xs text-slate-500 mb-2">18.500₫ / gói</p>
+                <div class="flex items-center gap-3">
+                    <div class="flex items-center border border-slate-200 rounded-lg bg-white overflow-hidden">
+                        <button class="w-8 h-8 flex items-center justify-center hover:bg-blue-50">-</button>
+                        <input type="text" value="1" class="w-10 h-8 text-center text-sm font-semibold border-x border-slate-200 outline-none" />
+                        <button class="w-8 h-8 flex items-center justify-center hover:bg-blue-50">+</button>
+                    </div>
+                    <span class="text-sm font-bold ml-auto text-green-600">18.500₫</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Totals & Checkout -->
+    <div class="p-6 border-t border-slate-200 bg-slate-50 space-y-4">
+        <div class="space-y-2">
+            <div class="flex justify-between text-sm text-slate-500">
+                <span>Tạm tính</span>
+                <span>82.500₫</span>
+            </div>
+            <div class="flex justify-between text-sm text-slate-500">
+                <span>Giảm giá (5%)</span>
+                <span class="text-red-500">-4.125₫</span>
+            </div>
+            <div class="flex justify-between text-sm text-slate-500">
+                <span>Thuế (VAT 8%)</span>
+                <span>6.270₫</span>
+            </div>
+            <div class="flex justify-between text-xl font-bold pt-2 border-t border-dashed border-slate-300 text-slate-800">
+                <span>Tổng cộng</span>
+                <span class="text-blue-600">84.645₫</span>
+            </div>
+        </div>
+        <a href="/Home/ThanhToan" class="w-full py-4 bg-green-500 text-white rounded-xl font-bold text-lg flex items-center justify-center gap-3 shadow-lg shadow-green-200 hover:bg-green-600 transition-all">
+            <iconify-icon icon="lucide:credit-card" class="text-2xl"></iconify-icon>
+            THANH TOÁN (F2)
+        </a>
+    </div>
+</aside>

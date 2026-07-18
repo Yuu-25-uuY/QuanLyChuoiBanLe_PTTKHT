@@ -1,0 +1,193 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quản lý Vòng đời Sản phẩm</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Poppins:wght@100..900&family=Fira+Code:wght@300..700&family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://code.iconify.design/iconify-icon/3.0.0/iconify-icon.min.js"></script>
+    <style type="text/tailwindcss">
+      @@theme inline {
+        --color-background: var(--background);
+        --color-foreground: var(--foreground);
+        --color-primary: var(--primary);
+        --color-primary-foreground: var(--primary-foreground);
+        --color-secondary: var(--secondary);
+        --color-secondary-foreground: var(--secondary-foreground);
+        --color-tertiary: var(--tertiary);
+        --color-muted: var(--muted);
+        --color-muted-foreground: var(--muted-foreground);
+        --color-accent: var(--accent);
+        --color-destructive: var(--destructive);
+        --color-card: var(--card);
+        --color-card-foreground: var(--card-foreground);
+        --color-border: var(--border);
+        --color-input: var(--input);
+        --color-ring: var(--ring);
+        --radius-sm: calc(var(--radius) - 4px);
+        --radius-md: calc(var(--radius) - 2px);
+        --radius-lg: var(--radius);
+        --font-family-sans: var(--font-sans);
+        --font-family-heading: var(--font-heading);
+      }
+      :root {
+        --card: #ffffff;
+        --foreground: #0f172a;
+        --border: #e2e8f0;
+        --primary: #1e293b;
+        --secondary: #64748b;
+        --input: #e2e8f0;
+        --ring: #2563eb;
+        --background: #f8fafc;
+        --radius: 0.5rem;
+        --tertiary: #10b981;
+      }
+    </style>
+</head>
+<body>
+    <div class="min-h-screen w-full bg-background flex flex-col relative font-sans text-foreground">
+        <header class="border-b border-border bg-card px-6 py-4 flex items-center justify-between sticky top-0 z-10">
+            <div class="flex items-center gap-4">
+                <div class="bg-primary text-primary-foreground p-2 rounded-lg">
+                    <iconify-icon icon="lucide:activity" class="text-2xl"></iconify-icon>
+                </div>
+                <div>
+                    <h1 class="text-xl font-heading font-bold">Quản lý Vòng đời</h1>
+                    <p class="text-xs text-muted-foreground">Quản lý trạng thái bán hàng và thông báo nhân viên</p>
+                </div>
+            </div>
+        </header>
+
+        <main class="flex-1 p-6 max-w-4xl mx-auto w-full">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                <!-- Status Control Card -->
+                <div class="bg-card rounded-xl border border-border shadow-sm p-6">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-full bg-destructive/10 flex items-center justify-center text-destructive">
+                            <iconify-icon icon="lucide:power" class="text-xl"></iconify-icon>
+                        </div>
+                        <h2 class="font-heading font-bold text-lg">Trạng thái Kinh doanh</h2>
+                    </div>
+
+                    <p class="text-sm text-muted-foreground mb-6">
+                        Bật/tắt khả năng hiển thị thương mại của sản phẩm. Sản phẩm ngừng kinh doanh sẽ được lưu trữ và không bao giờ bị xóa để đảm bảo tính toàn vẹn khi kiểm toán.
+                    </p>
+
+                    <div class="space-y-4">
+                        <div class="p-4 border border-border rounded-xl flex items-center justify-between bg-muted/20">
+                            <div class="flex items-center gap-3">
+                                <div class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></div>
+                                <span class="font-medium">Đang hoạt động (Đang bán)</span>
+                            </div>
+                            <div class="w-12 h-6 bg-tertiary rounded-full relative cursor-pointer">
+                                <div class="absolute right-1 top-1 w-4 h-4 bg-white rounded-full"></div>
+                            </div>
+                        </div>
+
+                        <div class="p-4 border border-border rounded-xl flex items-center justify-between opacity-50">
+                            <div class="flex items-center gap-3">
+                                <div class="w-2 h-2 rounded-full bg-destructive"></div>
+                                <span class="font-medium">Ngừng kinh doanh (Lưu trữ)</span>
+                            </div>
+                            <div class="w-12 h-6 bg-muted rounded-full relative cursor-pointer">
+                                <div class="absolute left-1 top-1 w-4 h-4 bg-white rounded-full"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-6 border-t border-border">
+                        <label class="text-sm font-semibold mb-2 block">Lý do thay đổi trạng thái</label>
+                        <textarea placeholder="VD: Hết hàng theo mùa, sự cố nhà cung cấp..." class="w-full px-4 py-2 bg-background border border-input rounded-lg focus:ring-2 focus:ring-ring outline-none transition-all h-24 text-sm"></textarea>
+                    </div>
+                </div>
+
+                <!-- Notification Settings -->
+                <div class="bg-card rounded-xl border border-border shadow-sm p-6">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600">
+                            <iconify-icon icon="lucide:bell" class="text-xl"></iconify-icon>
+                        </div>
+                        <h2 class="font-heading font-bold text-lg">Thông báo Nhân viên</h2>
+                    </div>
+
+                    <p class="text-sm text-muted-foreground mb-6">
+                        Cấu hình cảnh báo tự động cho nhân viên cửa hàng khi có những thay đổi quan trọng về sản phẩm.
+                    </p>
+
+                    <div class="space-y-4">
+                        <label class="flex items-start gap-3 p-3 hover:bg-muted/50 rounded-lg cursor-pointer transition-colors">
+                            <input type="checkbox" checked class="mt-1 w-4 h-4 rounded border-input text-primary focus:ring-ring">
+                            <div>
+                                <p class="text-sm font-semibold">Cảnh báo Thay đổi Giá</p>
+                                <p class="text-xs text-muted-foreground">Thông báo nhân viên in lại nhãn giá trên kệ ngay lập tức.</p>
+                            </div>
+                        </label>
+
+                        <label class="flex items-start gap-3 p-3 hover:bg-muted/50 rounded-lg cursor-pointer transition-colors">
+                            <input type="checkbox" checked class="mt-1 w-4 h-4 rounded border-input text-primary focus:ring-ring">
+                            <div>
+                                <p class="text-sm font-semibold">Cảnh báo Ngừng kinh doanh</p>
+                                <p class="text-xs text-muted-foreground">Thông báo nhân viên gỡ bỏ sản phẩm khỏi các kệ hàng vật lý.</p>
+                            </div>
+                        </label>
+
+                        <label class="flex items-start gap-3 p-3 hover:bg-muted/50 rounded-lg cursor-pointer transition-colors">
+                            <input type="checkbox" class="mt-1 w-4 h-4 rounded border-input text-primary focus:ring-ring">
+                            <div>
+                                <p class="text-sm font-semibold">Cảnh báo Mở bán lại</p>
+                                <p class="text-xs text-muted-foreground">Thông báo nhân viên khi một sản phẩm lưu trữ được kích hoạt lại.</p>
+                            </div>
+                        </label>
+                    </div>
+
+                    <div class="mt-10">
+                        <button class="w-full py-3 bg-primary text-primary-foreground rounded-lg font-bold hover:opacity-90 transition-opacity flex items-center justify-center gap-2 shadow-md">
+                            <iconify-icon icon="lucide:save"></iconify-icon>
+                            Áp dụng Chính sách Vòng đời
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Active Notifications Preview -->
+            <div class="mt-8 bg-card rounded-xl border border-border shadow-sm overflow-hidden">
+                <div class="p-4 bg-muted/30 border-b border-border">
+                    <h3 class="text-sm font-bold text-muted-foreground uppercase tracking-wider">Cảnh báo hệ thống đã gửi gần đây</h3>
+                </div>
+                <div class="divide-y border-border">
+                    <div class="p-4 flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded bg-amber-100 flex items-center justify-center text-amber-600">
+                                <iconify-icon icon="lucide:tag"></iconify-icon>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium">Đã cập nhật giá cho 'Arabica Thượng hạng'</p>
+                                <p class="text-xs text-muted-foreground">Đã gửi tới 4 tài khoản Nhân viên Bán hàng</p>
+                            </div>
+                        </div>
+                        <span class="text-[10px] font-bold text-muted-foreground uppercase">14:30 Hôm nay</span>
+                    </div>
+                    <div class="p-4 flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded bg-destructive/10 flex items-center justify-center text-destructive">
+                                <iconify-icon icon="lucide:ban"></iconify-icon>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium">Sản phẩm 'Trà hữu cơ' đã ngừng kinh doanh</p>
+                                <p class="text-xs text-muted-foreground">Đã gửi tới Quản lý cửa hàng</p>
+                            </div>
+                        </div>
+                        <span class="text-[10px] font-bold text-muted-foreground uppercase">Hôm qua</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

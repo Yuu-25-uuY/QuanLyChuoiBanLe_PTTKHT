@@ -1,0 +1,180 @@
+@model UI_QLCuaHangBanLe.Models.ChiNhanh
+<form method="post" action="/Home/EditChiNhanh" class="min-h-screen flex flex-col">
+    <input type="hidden" name="MaCN" value="@Model.MaCN" />
+        <!-- Top Navigation -->
+
+
+        <!-- Main Content -->
+        <main class="flex-1 max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+
+            <!-- Breadcrumb -->
+            <nav class="flex items-center gap-2 text-xs text-secondary mb-2">
+                <a href="/Home/ChiNhanh" class="hover:text-primary transition-colors">Danh sách chi nhánh</a>
+                <iconify-icon icon="lucide:chevron-right"></iconify-icon>
+                <span class="text-slate-900 font-bold">Chi tiết @Model.TenCH</span>
+            </nav>
+
+            <!-- Branch Header Summary -->
+            <div class="bg-white p-6 rounded-2xl border border-border shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                <div class="flex items-center gap-5">
+                    <div class="w-20 h-20 bg-primary/10 rounded-2xl flex items-center justify-center text-primary shadow-inner">
+                        <iconify-icon icon="lucide:store" class="text-4xl"></iconify-icon>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-3 mb-1">
+                            <input type="text" name="TenCH" value="@Model.TenCH" class="text-2xl font-heading font-bold text-slate-900 bg-transparent border-b border-dashed border-secondary outline-none focus:border-primary" />
+                            <select name="TrangThai" class="px-2 py-1 rounded-full text-xs font-bold bg-tertiary/10 text-tertiary uppercase tracking-wider outline-none">
+                                <option value="Đang hoạt động" @(Model.TrangThai == "Đang hoạt động" ? "selected" : "")>Đang hoạt động</option>
+                                <option value="Đã đóng cửa" @(Model.TrangThai == "Đã đóng cửa" ? "selected" : "")>Đã đóng cửa</option>
+                            </select>
+                        </div>
+                        <p class="text-sm text-secondary flex items-center gap-2">
+                            <iconify-icon icon="lucide:hash" class="text-xs"></iconify-icon>
+                            Mã định danh: <span class="font-mono font-bold text-slate-700">CN-@Model.MaCN.ToString("D3")</span>
+                        </p>
+                    </div>
+                </div>
+                <div class="flex gap-3 w-full md:w-auto">
+                    <button type="submit" class="flex-1 md:flex-none bg-primary text-white border border-primary px-5 py-2.5 rounded-xl font-bold text-sm flex items-center justify-center gap-2 hover:bg-primary/90 transition-all shadow-md">
+                        <iconify-icon icon="lucide:save" class="text-lg"></iconify-icon>
+                        Lưu thông tin
+                    </button>
+                </div>
+            </div>
+
+            <!-- Info Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Contact Card -->
+                <div class="bg-white p-6 rounded-2xl border border-border shadow-sm">
+                    <h3 class="text-sm font-extrabold text-secondary uppercase tracking-widest mb-6 flex items-center gap-2">
+                        <iconify-icon icon="lucide:contact-2" class="text-primary text-lg"></iconify-icon>
+                        Thông tin liên lạc
+                    </h3>
+                    <div class="space-y-5">
+                        <div class="flex flex-col gap-1">
+                            <span class="text-[11px] font-bold text-secondary uppercase">Địa chỉ trụ sở</span>
+                            <input type="text" name="DiaChi" value="@Model.DiaChi" class="text-sm font-medium text-slate-800 leading-relaxed px-3 py-2 border rounded-lg focus:border-primary outline-none" />
+                        </div>
+                        <div class="grid grid-cols-2 gap-4 border-t border-muted pt-4">
+                            <div class="flex flex-col gap-1">
+                                <span class="text-[11px] font-bold text-secondary uppercase">Đường dây nóng</span>
+                                <input type="text" name="SDT" value="@Model.SDT" class="text-sm font-bold text-primary px-3 py-2 border rounded-lg focus:border-primary outline-none" />
+                            </div>
+                            <div class="flex flex-col gap-1">
+                                <span class="text-[11px] font-bold text-secondary uppercase">Quản lý trực tiếp</span>
+                                <input type="text" value="Nguyễn Văn A" class="text-sm font-bold text-slate-800 px-3 py-2 border rounded-lg focus:border-primary outline-none" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Operational Card -->
+                <div class="bg-white p-6 rounded-2xl border border-border shadow-sm">
+                    <h3 class="text-sm font-extrabold text-secondary uppercase tracking-widest mb-6 flex items-center gap-2">
+                        <iconify-icon icon="lucide:activity" class="text-primary text-lg"></iconify-icon>
+                        Vận hành chi nhánh
+                    </h3>
+                    <div class="space-y-5">
+                        <div class="grid grid-cols-3 gap-4">
+                            <div class="flex flex-col gap-1">
+                                <span class="text-[11px] font-bold text-secondary uppercase">Ngày mở</span>
+                                <span class="text-sm font-medium text-slate-800">15/01/2023</span>
+                            </div>
+                            <div class="flex flex-col gap-1">
+                                <span class="text-[11px] font-bold text-secondary uppercase">Nhân sự</span>
+                                <span class="text-sm font-medium text-slate-800">12 thành viên</span>
+                            </div>
+                            <div class="flex flex-col gap-1">
+                                <span class="text-[11px] font-bold text-secondary uppercase">Khung giờ</span>
+                                <span class="text-sm font-medium text-slate-800">08:00 - 22:00</span>
+                            </div>
+                        </div>
+                        <div class="border-t border-muted pt-4">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[11px] font-bold text-secondary uppercase">Đánh giá vận hành (Q3)</span>
+                                <span class="text-xs font-bold text-tertiary">Tốt (4.8/5.0)</span>
+                            </div>
+                            <div class="w-full bg-muted h-1.5 rounded-full mt-2 overflow-hidden">
+                                <div class="bg-tertiary h-full w-[92%] rounded-full"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Audit Log Table -->
+            <div class="bg-white rounded-2xl border border-border shadow-sm overflow-hidden">
+                <div class="px-6 py-4 bg-muted/30 border-b border-border flex items-center justify-between">
+                    <h3 class="text-sm font-extrabold text-slate-900 uppercase tracking-widest flex items-center gap-2">
+                        <iconify-icon icon="lucide:history" class="text-primary text-lg"></iconify-icon>
+                        Nhật ký hệ thống (Audit Log)
+                    </h3>
+                    <button class="text-xs font-bold text-primary hover:bg-primary/5 px-3 py-1.5 rounded-lg transition-all">
+                        Xuất báo cáo PDF
+                    </button>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="text-secondary uppercase text-[10px] font-extrabold tracking-widest border-b border-border">
+                                <th class="px-6 py-4">Thời gian</th>
+                                <th class="px-6 py-4">Tác nhân</th>
+                                <th class="px-6 py-4">Nội dung thay đổi</th>
+                                <th class="px-6 py-4">Dữ liệu cũ</th>
+                                <th class="px-6 py-4">Dữ liệu mới</th>
+                                <th class="px-6 py-4 text-center">Xác thực</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-border">
+                            <!-- Log 1 -->
+                            <tr class="hover:bg-muted/20 transition-colors">
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <div class="text-sm font-bold text-slate-800">10/10/2023</div>
+                                    <div class="text-[10px] text-secondary font-mono">14:30:22</div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-6 h-6 rounded-full bg-indigo-100 flex items-center justify-center text-[10px] font-bold text-primary">LQ</div>
+                                        <span class="text-xs font-bold text-slate-700">Lê Văn Quản Lý</span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 text-xs font-bold text-primary">SĐT Liên hệ</td>
+                                <td class="px-6 py-4">
+                                    <span class="text-[10px] px-2 py-0.5 rounded bg-red-50 text-red-500 line-through font-mono">0901 000 111</span>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <span class="text-[10px] px-2 py-0.5 rounded bg-tertiary/10 text-tertiary font-bold font-mono">0901 234 567</span>
+                                </td>
+                                <td class="px-6 py-4 text-center">
+                                    <iconify-icon icon="lucide:check-circle-2" class="text-tertiary text-lg" title="Ký nháy xác nhận"></iconify-icon>
+                                </td>
+                            </tr>
+                            <!-- Log 2 -->
+                            <tr class="hover:bg-muted/20 transition-colors">
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <div class="text-sm font-bold text-slate-800">05/09/2023</div>
+                                    <div class="text-[10px] text-secondary font-mono">09:15:45</div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-6 h-6 rounded-full bg-amber-100 flex items-center justify-center text-[10px] font-bold text-amber-700">NS</div>
+                                        <span class="text-xs font-bold text-slate-700">Nguyễn Nhân Sự</span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 text-xs font-bold text-primary">Người phụ trách</td>
+                                <td class="px-6 py-4 text-[11px] text-secondary">Trần Văn Cũ</td>
+                                <td class="px-6 py-4 text-[11px] font-bold text-slate-800">Nguyễn Văn A</td>
+                                <td class="px-6 py-4 text-center">
+                                    <iconify-icon icon="lucide:check-circle-2" class="text-tertiary text-lg"></iconify-icon>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="px-6 py-4 bg-muted/10 border-t border-border text-center">
+                    <button class="text-[11px] font-bold text-primary uppercase tracking-widest hover:underline">Tải toàn bộ lịch sử biến động</button>
+                </div>
+            </div>
+        </main>
+
+    </form>

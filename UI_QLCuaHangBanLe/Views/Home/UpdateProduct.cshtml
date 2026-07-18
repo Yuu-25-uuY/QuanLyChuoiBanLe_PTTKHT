@@ -1,0 +1,163 @@
+@model UI_QLCuaHangBanLe.Models.SanPham
+<form method="post" action="/Home/UpdateProduct" class="bg-card rounded-xl border border-border shadow-sm p-6 md:p-8">
+    <input type="hidden" name="MaSP" value="@Model.MaSP" />
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- SKU Section -->
+        <div class="md:col-span-2 space-y-2">
+            <label class="text-sm font-semibold flex items-center gap-1">
+                Mã SKU / Mã sản phẩm
+                <span class="text-destructive">*</span>
+            </label>
+            <div class="flex gap-2">
+                <input type="text" value="SP-@Model.MaSP.ToString("D3")" readonly class="flex-1 px-4 py-2.5 bg-muted border border-input rounded-lg outline-none transition-all font-mono">
+                <button class="px-4 py-2 bg-muted text-muted-foreground border border-input rounded-lg hover:bg-accent transition-colors text-sm font-medium">Tạo tự động</button>
+            </div>
+            <p class="text-[11px] text-muted-foreground italic">Hệ thống sẽ kiểm tra tính duy nhất khi nhập dữ liệu.</p>
+        </div>
+
+        <!-- Basic Info -->
+        <div class="md:col-span-2 space-y-2">
+            <label class="text-sm font-semibold">
+                Tên sản phẩm
+                <span class="text-destructive">*</span>
+            </label>
+            <input type="text" name="TenSP" value="@Model.TenSP" required placeholder="Nhập tên đầy đủ của sản phẩm" class="w-full px-4 py-2.5 bg-background border border-input rounded-lg focus:ring-2 focus:ring-ring outline-none transition-all">
+        </div>
+
+        <div class="space-y-2">
+            <label class="text-sm font-semibold">Đơn vị tính</label>
+            <select name="DVTinh" class="w-full px-4 py-2.5 bg-background border border-input rounded-lg focus:ring-2 focus:ring-ring outline-none transition-all appearance-none">
+                <option value="">Chọn đơn vị...</option>
+                <option value="Chai/Lọ" @(Model.DVTinh == "Chai/Lọ" ? "selected" : "")>Chai/Lọ</option>
+                <option value="Hộp/Thùng" @(Model.DVTinh == "Hộp/Thùng" ? "selected" : "")>Hộp/Thùng</option>
+                <option value="Túi (500g)" @(Model.DVTinh == "Túi (500g)" ? "selected" : "")>Túi (500g)</option>
+                <option value="Kilogram" @(Model.DVTinh == "Kilogram" ? "selected" : "")>Kilogram</option>
+                <option value="Cái/Chiếc" @(Model.DVTinh == "Cái/Chiếc" ? "selected" : "")>Cái/Chiếc</option>
+            </select>
+        </div>
+
+        <div class="space-y-2">
+            <label class="text-sm font-semibold">Danh mục</label>
+            <select name="PhanLoai" class="w-full px-4 py-2.5 bg-background border border-input rounded-lg focus:ring-2 focus:ring-ring outline-none transition-all appearance-none">
+                <option value="">Chọn danh mục...</option>
+                <option value="Đồ uống" @(Model.PhanLoai == "Đồ uống" ? "selected" : "")>Đồ uống</option>
+                <option value="Sức khỏe & Làm đẹp" @(Model.PhanLoai == "Sức khỏe & Làm đẹp" ? "selected" : "")>Sức khỏe & Làm đẹp</option>
+                <option value="Nhu yếu phẩm" @(Model.PhanLoai == "Nhu yếu phẩm" ? "selected" : "")>Nhu yếu phẩm</option>
+                <option value="Thực phẩm tươi sống" @(Model.PhanLoai == "Thực phẩm tươi sống" ? "selected" : "")>Thực phẩm tươi sống</option>
+            </select>
+        </div>
+
+        <!-- Pricing Section -->
+        <div class="md:col-span-2 pt-4">
+            <h2 class="text-sm font-bold text-muted-foreground uppercase tracking-wider mb-4 border-b border-border pb-2">Thông tin giá cả</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="space-y-2">
+                    <label class="text-sm font-semibold">Giá vốn (Đầu vào)</label>
+                    <div class="relative">
+                        <span class="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">₫</span>
+                        <input type="number" name="GiaNhap" value="@Model.GiaNhap" step="1000" placeholder="0" class="w-full pl-8 pr-4 py-2.5 bg-background border border-input rounded-lg focus:ring-2 focus:ring-ring outline-none transition-all">
+                    </div>
+                </div>
+                <div class="space-y-2">
+                    <label class="text-sm font-semibold">Giá bán niêm yết</label>
+                    <div class="relative">
+                        <span class="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">₫</span>
+                        <input type="number" name="GiaBan" value="@Model.GiaBan" step="1000" placeholder="0" class="w-full pl-8 pr-4 py-2.5 bg-background border border-input rounded-lg focus:ring-2 focus:ring-ring outline-none transition-all border-tertiary/50">
+                    </div>
+                </div>
+            </div>
+            <div class="mt-4 p-3 bg-muted/30 rounded-lg flex items-center justify-between">
+                <span class="text-sm text-muted-foreground">Tỷ suất lợi nhuận dự kiến:</span>
+                <span class="text-sm font-bold text-tertiary">--%</span>
+            </div>
+        </div>
+
+        <!-- Initial Status -->
+        <div class="md:col-span-2 space-y-4 pt-4">
+            <div class="flex items-center justify-between p-4 border border-border rounded-xl bg-muted/10">
+                <div>
+                    <p class="text-sm font-semibold">Trạng thái kinh doanh</p>
+                    <p class="text-xs text-muted-foreground">Cho phép bán sản phẩm ngay sau khi lưu hệ thống.</p>
+                </div>
+                <div class="w-12 h-6 bg-tertiary rounded-full relative cursor-pointer">
+                    <div class="absolute right-1 top-1 w-4 h-4 bg-white rounded-full"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Actions -->
+    <div class="mt-8 pt-6 border-t border-border flex flex-col gap-4">
+        <div class="flex items-start gap-3 p-4 bg-blue-50/50 border border-blue-100 rounded-lg">
+            <iconify-icon icon="lucide:info" class="text-blue-500 mt-0.5"></iconify-icon>
+            <p class="text-xs text-blue-700 leading-relaxed">
+                Bằng cách nhấn <strong>Lưu & Xác nhận</strong>, bạn cam kết các thông tin sản phẩm này là chính xác. Hành động này sẽ được ghi lại trong nhật ký hệ thống để phục vụ mục đích kiểm toán.
+            </p>
+        </div>
+        <div class="flex justify-end">
+            <button type="submit" class="w-full md:w-auto px-8 py-3 bg-primary text-primary-foreground rounded-lg font-bold shadow-lg hover:shadow-xl transition-all">
+                Cập nhật Sản phẩm
+            </button>
+        </div>
+    </div>
+</form>
+@section scripts {
+    <script>document.addEventListener('DOMContentLoaded', function () {
+    const form = document.querySelector('form[action="/Home/UpdateProduct"]');
+    if (!form) return;
+
+    form.addEventListener('submit', function (e) {
+        let valid = true;
+        let messages = [];
+
+        // Product Name
+        const tenSP = form.querySelector('[name="TenSP"]');
+        if (!tenSP.value.trim()) {
+            valid = false;
+            messages.push("Vui lòng nhập tên sản phẩm.");
+        }
+
+        // SKU
+        const sku = form.querySelector('input[placeholder^="VD: SP"]');
+        if (!sku.value.trim()) {
+            valid = false;
+            messages.push("Vui lòng nhập mã SKU.");
+        }
+
+        // Đơn vị tính
+        const dvTinh = form.querySelector('[name="DVTinh"]');
+        if (!dvTinh.value) {
+            valid = false;
+            messages.push("Vui lòng chọn đơn vị tính.");
+        }
+
+        // Danh mục
+        const phanLoai = form.querySelector('[name="PhanLoai"]');
+        if (!phanLoai.value) {
+            valid = false;
+            messages.push("Vui lòng chọn danh mục.");
+        }
+
+        // Giá vốn
+        const giaNhap = form.querySelector('[name="GiaNhap"]');
+        if (!giaNhap.value || Number(giaNhap.value) <= 0) {
+            valid = false;
+            messages.push("Giá vốn phải lớn hơn 0.");
+        }
+
+        // Giá bán
+        const giaBan = form.querySelector('[name="GiaBan"]');
+        if (!giaBan.value || Number(giaBan.value) <= 0) {
+            valid = false;
+            messages.push("Giá bán phải lớn hơn 0.");
+        }
+
+        // Show errors if any
+        if (!valid) {
+            e.preventDefault();
+            alert(messages.join('\n'));
+        }
+    });
+});</script>
+}

@@ -1,0 +1,215 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Screen</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Poppins:wght@100..900&family=Fira+Code:wght@300..700&family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://code.iconify.design/iconify-icon/3.0.0/iconify-icon.min.js"></script>
+    <style type="text/tailwindcss">
+      @@theme inline {
+        --color-background: var(--background);
+        --color-foreground: var(--foreground);
+        --color-primary: var(--primary);
+        --color-primary-foreground: var(--primary-foreground);
+        --color-secondary: var(--secondary);
+        --color-secondary-foreground: var(--secondary-foreground);
+        --color-tertiary: var(--tertiary);
+        --color-muted: var(--muted);
+        --color-muted-foreground: var(--muted-foreground);
+        --color-accent: var(--accent);
+        --color-destructive: var(--destructive);
+        --color-card: var(--card);
+        --color-card-foreground: var(--card-foreground);
+        --color-border: var(--border);
+        --color-input: var(--input);
+        --color-ring: var(--ring);
+        --radius-sm: calc(var(--radius) - 4px);
+        --radius-md: calc(var(--radius) - 2px);
+        --radius-lg: var(--radius);
+        --font-family-sans: var(--font-sans);
+        --font-family-heading: var(--font-heading);
+      }
+      :root { --card: #ffffff;
+        --foreground: #0f172a;
+        --border: #e2e8f0;
+        --primary: #1e293b;
+        --secondary: #64748b;
+        --input: #e2e8f0;
+        --ring: #2563eb;
+        --background: #f8fafc;
+        --radius: 0.5rem;
+        --tertiary: #10b981; }
+    </style>
+</head>
+<body>
+    <div class="min-h-screen w-full bg-background flex flex-col relative font-sans text-foreground">
+        <header class="border-b border-border bg-card px-6 py-4 flex items-center justify-between sticky top-0 z-10">
+            <div class="flex items-center gap-4">
+                <div class="bg-primary text-primary-foreground p-2 rounded-lg">
+                    <iconify-icon icon="lucide:refresh-cw" class="text-2xl"></iconify-icon>
+                </div>
+                <div>
+                    <h1 class="text-xl font-heading font-bold">Sync & Review</h1>
+                    <p class="text-xs text-muted-foreground">Bridge digital records with physical shelf operations</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <button class="px-4 py-2 border border-border bg-card rounded-lg hover:bg-muted transition-colors text-sm font-medium flex items-center gap-2">
+                    <iconify-icon icon="lucide:download"></iconify-icon>
+                    Export All (Excel)
+                </button>
+                <button class="px-4 py-2 bg-primary text-primary-foreground rounded-lg hover:opacity-90 transition-opacity text-sm font-medium flex items-center gap-2">
+                    <iconify-icon icon="lucide:printer"></iconify-icon>
+                    Print Labels (PDF)
+                </button>
+            </div>
+        </header>
+
+        <main class="flex-1 p-6 max-w-7xl mx-auto w-full">
+            <!-- Filters & Summary -->
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-6 mb-8">
+                <div class="lg:col-span-3 bg-card p-6 rounded-xl border border-border shadow-sm">
+                    <h2 class="font-heading font-bold mb-4">Pending Shelf Updates</h2>
+                    <div class="flex flex-wrap gap-3">
+                        <div class="px-4 py-2 bg-muted/50 border border-border rounded-lg flex items-center gap-2">
+                            <span class="text-sm font-medium">Last 24 Hours</span>
+                            <iconify-icon icon="lucide:x" class="text-muted-foreground cursor-pointer"></iconify-icon>
+                        </div>
+                        <div class="px-4 py-2 bg-tertiary/10 border border-tertiary/20 rounded-lg flex items-center gap-2">
+                            <span class="text-sm font-medium text-tertiary">Price Changes Only</span>
+                            <iconify-icon icon="lucide:x" class="text-tertiary cursor-pointer"></iconify-icon>
+                        </div>
+                        <button class="text-sm text-blue-600 font-medium hover:underline px-2">Clear all filters</button>
+                    </div>
+                </div>
+                <div class="bg-primary text-primary-foreground p-6 rounded-xl shadow-lg flex flex-col justify-center">
+                    <p class="text-xs uppercase tracking-widest opacity-70 font-bold mb-1">Sync Progress</p>
+                    <div class="flex items-end gap-2">
+                        <span class="text-3xl font-bold">85%</span>
+                        <span class="text-sm opacity-70 mb-1">Synced</span>
+                    </div>
+                    <div class="w-full bg-white/20 h-2 rounded-full mt-3 overflow-hidden">
+                        <div class="bg-tertiary h-full w-[85%]"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sync Table -->
+            <div class="bg-card rounded-xl border border-border shadow-sm overflow-hidden">
+                <div class="p-4 bg-muted/30 border-b border-border flex items-center justify-between">
+                    <h3 class="text-sm font-bold text-muted-foreground uppercase tracking-wider">Queue: Products requiring physical update</h3>
+                    <span class="text-xs font-medium px-2 py-1 bg-amber-100 text-amber-700 rounded">12 Items Pending</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-muted/10 border-b border-border">
+                                <th class="px-6 py-4 text-xs font-bold text-muted-foreground uppercase">Product</th>
+                                <th class="px-6 py-4 text-xs font-bold text-muted-foreground uppercase">Change Type</th>
+                                <th class="px-6 py-4 text-xs font-bold text-muted-foreground uppercase">Detail</th>
+                                <th class="px-6 py-4 text-xs font-bold text-muted-foreground uppercase">Updated At</th>
+                                <th class="px-6 py-4 text-xs font-bold text-muted-foreground uppercase text-center">Shelf Confirmation</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y border-border">
+                            <tr class="hover:bg-muted/20 transition-colors">
+                                <td class="px-6 py-4">
+                                    <p class="font-bold text-sm">Premium Arabica Coffee</p>
+                                    <p class="text-xs text-muted-foreground font-mono">PROD-90210</p>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-700 uppercase">
+                                        <iconify-icon icon="lucide:tag"></iconify-icon>
+                                        Price Change
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <p class="text-sm">New Price: <span class="font-bold text-tertiary">$24.99</span></p>
+                                    <p class="text-[10px] text-muted-foreground italic">Old: $22.50</p>
+                                </td>
+                                <td class="px-6 py-4 text-xs text-muted-foreground">Today, 14:30</td>
+                                <td class="px-6 py-4">
+                                    <div class="flex justify-center">
+                                        <button class="px-4 py-1.5 bg-tertiary text-white rounded-lg text-xs font-bold shadow-sm hover:shadow-md transition-all flex items-center gap-2">
+                                            <iconify-icon icon="lucide:check-circle"></iconify-icon>
+                                            Confirmed on Shelf
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-muted/20 transition-colors">
+                                <td class="px-6 py-4">
+                                    <p class="font-bold text-sm">Organic Green Tea</p>
+                                    <p class="text-xs text-muted-foreground font-mono">PROD-77341</p>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-destructive/10 text-destructive uppercase">
+                                        <iconify-icon icon="lucide:ban"></iconify-icon>
+                                        Discontinued
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <p class="text-sm">Status: <span class="font-bold text-destructive">Remove from shelf</span></p>
+                                </td>
+                                <td class="px-6 py-4 text-xs text-muted-foreground">Yesterday, 17:05</td>
+                                <td class="px-6 py-4">
+                                    <div class="flex justify-center">
+                                        <button class="px-4 py-1.5 border border-tertiary text-tertiary bg-white rounded-lg text-xs font-bold hover:bg-tertiary/5 transition-all flex items-center gap-2">
+                                            <iconify-icon icon="lucide:circle"></iconify-icon>
+                                            Mark as Removed
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-muted/20 transition-colors opacity-60 bg-muted/5">
+                                <td class="px-6 py-4">
+                                    <p class="font-bold text-sm">Whole Grain Pasta</p>
+                                    <p class="text-xs text-muted-foreground font-mono">PROD-10293</p>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-muted text-muted-foreground uppercase">
+                                        <iconify-icon icon="lucide:tag"></iconify-icon>
+                                        Price Change
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <p class="text-sm">New Price: <span class="font-bold">$2.99</span></p>
+                                </td>
+                                <td class="px-6 py-4 text-xs text-muted-foreground">Oct 23, 11:20</td>
+                                <td class="px-6 py-4">
+                                    <div class="flex justify-center items-center gap-2 text-tertiary">
+                                        <iconify-icon icon="lucide:check-circle" class="text-lg"></iconify-icon>
+                                        <span class="text-xs font-bold uppercase">Updated by Staff (John D.)</span>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Export Options Footer -->
+            <div class="mt-8 p-6 bg-card rounded-xl border border-border shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-4">
+                    <div class="p-3 bg-muted/50 rounded-full">
+                        <iconify-icon icon="lucide:file-text" class="text-2xl text-muted-foreground"></iconify-icon>
+                    </div>
+                    <div>
+                        <p class="font-bold">Batch Label Printing</p>
+                        <p class="text-sm text-muted-foreground">Generate a single PDF with all labels for pending price changes.</p>
+                    </div>
+                </div>
+                <button class="w-full md:w-auto px-8 py-3 bg-primary text-primary-foreground rounded-lg font-bold shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2">
+                    <iconify-icon icon="lucide:printer" class="text-xl"></iconify-icon>
+                    Generate Label Sheet
+                </button>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
